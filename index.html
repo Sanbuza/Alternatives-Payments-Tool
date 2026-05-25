@@ -7,18 +7,16 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--t:#2563EB;--tl:#EFF6FF;--td:#1E3A8A;--tm:#1D4ED8;--text:#1a1a1a;--muted:#64748b;--hint:#94a3b8;--border:#e2e8f0;--bg:#f8fafc;--card:#fff;--surface:#f1f5f9;--radius:10px;--radius-sm:6px;--ok-bg:#f0fdf4;--ok-t:#166534;--warn-bg:#fffbeb;--warn-t:#92400e;--err-bg:#fef2f2;--err-t:#991b1b}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
-input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;color:var(--text);background:var(--card);outline:none;transition:border-color .15s;box-sizing:border-box}
+:root{--t:#2563EB;--tl:#EFF6FF;--td:#1E3A8A;--tm:#1D4ED8;--border:#e2e8f0;--bg:#f8fafc;--card:#fff;--surface:#f1f5f9;--text:#0f172a;--muted:#64748b;--hint:#94a3b8;--radius:10px;--radius-sm:6px}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px;line-height:1.5}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:inherit;font-size:13px;color:var(--text);background:var(--card);outline:none;transition:border-color .15s}
 input:focus,select:focus,textarea:focus{border-color:var(--t);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 input[type=checkbox]{width:auto;accent-color:var(--t)}
-textarea{resize:vertical;line-height:1.5}
+textarea{resize:vertical}
 button{font-family:inherit;cursor:pointer;transition:all .15s}
 button:disabled{opacity:.4;cursor:not-allowed!important}
-.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 100%)}
-.gate-card{background:var(--card);border-radius:16px;padding:2.5rem;width:100%;max-width:440px;box-shadow:0 25px 50px rgba(0,0,0,.15)}
-.header{background:#fff;border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
-.logo-mark{display:flex;align-items:center;gap:2px}
+.header{background:var(--card);border-bottom:1px solid var(--border);padding:.75rem 1.5rem;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.logo-mark{display:flex;align-items:center;gap:2px;flex-shrink:0}
 .logo-bar{width:4px;height:22px;border-radius:2px}
 .container{max-width:820px;margin:0 auto;padding:1.5rem}
 .section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
@@ -27,38 +25,34 @@ button:disabled{opacity:.4;cursor:not-allowed!important}
 .section-body.open{max-height:9999px;padding:16px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.g4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+.g3m{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .span2{grid-column:1/-1}
-.lbl{font-size:11px;color:var(--muted);display:block;margin-bottom:4px;font-weight:500}
+.lbl{font-size:11px;color:var(--muted);display:block;margin-bottom:4px;font-weight:500;letter-spacing:.2px}
 .dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
 .tag{font-size:10px;padding:2px 7px;border-radius:4px;display:inline-flex;align-items:center;gap:3px}
 .divider{height:1px;background:var(--border);margin:14px 0}
 .add-row{display:flex;gap:7px;margin-bottom:6px;align-items:center}
-.rm-btn{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 8px;cursor:pointer;display:flex;flex-shrink:0;align-items:center;color:var(--muted)}
+.rm-btn{background:none;border:1px solid var(--border);border-radius:var(--radius-sm);padding:5px 8px;cursor:pointer;display:flex;flex-shrink:0;align-items:center;color:var(--muted);height:36px}
 .file-zone{border:1.5px dashed var(--border);border-radius:var(--radius-sm);padding:18px;text-align:center;cursor:pointer;background:var(--surface);transition:border-color .15s}
 .file-zone:hover{border-color:var(--t)}
 .file-item{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:var(--radius-sm);padding:6px 10px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer}
-.btn:hover{background:var(--surface)}
-.btn-primary{background:var(--t);color:#fff;border:none}
-.btn-primary:hover:not(:disabled){background:var(--tm)}
+.btn:hover:not(:disabled){background:var(--surface)}
+.btn-primary{background:var(--t);color:#fff;border-color:var(--t)}
+.btn-primary:hover:not(:disabled){background:var(--tm);border-color:var(--tm)}
 .btn-full{width:100%;justify-content:center;padding:11px;font-size:14px;font-weight:500}
 .tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.25rem;overflow-x:auto}
 .tab{padding:9px 14px;font-size:13px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;white-space:nowrap;margin-bottom:-1px}
 .tab.active{border-bottom-color:var(--t);color:var(--t);font-weight:500}
-.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;margin-bottom:8px}
 .rcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:8px}
-.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;margin:2px}
-.spin{animation:_sp .8s linear infinite}
-@keyframes _sp{to{transform:rotate(360deg)}}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:20px;font-size:12px;font-weight:500;margin:2px;cursor:pointer;transition:all .15s}
 .role-sw{display:flex;background:var(--surface);border-radius:var(--radius-sm);padding:2px;gap:2px}
 .role-btn{padding:4px 12px;border:1px solid transparent;border-radius:4px;font-size:12px;color:var(--muted);background:transparent;font-family:inherit;cursor:pointer}
 .role-btn.active{background:var(--card);border-color:var(--border);color:var(--text);font-weight:500}
 .status-pill{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
-.section-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr 1fr 1fr;gap:4px;margin-bottom:12px}
-.progress-step{height:3px;border-radius:2px;background:var(--border);transition:background .3s}
-.progress-step.done{background:var(--t)}
-.progress-step.partial{background:#93C5FD}
+.prog-bar{height:3px;border-radius:2px;background:var(--border);transition:background .3s}
+.prog-bar.done{background:var(--t)}.prog-bar.partial{background:#93C5FD}
 @media print{.header,.tabs,.no-print{display:none!important}.container{padding:0}}
 </style>
 </head>
@@ -70,7 +64,6 @@ const PC=['#1E3A8A','#1D4ED8','#2563EB','#60A5FA'];
 const RC={Low:{bg:'#f0fdf4',c:'#166534',b:'#bbf7d0'},Medium:{bg:'#fffbeb',c:'#92400e',b:'#fde68a'},High:{bg:'#fef2f2',c:'#991b1b',b:'#fecaca'}};
 const AC=[{bg:'#fef2f2',c:'#991b1b'},{bg:'#fffbeb',c:'#92400e'},{bg:'#f0fdf4',c:'#166534'}];
 
-let apiKey=sessionStorage.getItem('ap_key')||'';
 let S={
   role:'Sales',status:'draft',meta:{},signoff:null,
   signName:'',signConfirm:false,csmNotes:'',
@@ -85,16 +78,16 @@ let S={
     integrationType:'',psaSystem:'',accountingSystem:'',
     webhookRequired:'no',reconciliationFormat:'',
     ttv:'',earlyWins:'',gmv30:'',gmv60:'',gmv90:'',
-    activationCriteria:[],techNotes:''
+    activationCriteria:[],escalationNotes:'',techNotes:''
   },
   others:[],systems:[],objectives:[],
-  cFiles:[],tFiles:[],ctxSum:'',procCtx:false,
-  view:'form',genStep:'',result:null,tab:'summary',err:'',nid:1
+  tFiles:[],view:'form',result:null,tab:'summary',err:'',nid:1
 };
 
 function uid(){return S.nid++;}
 function track(k){S.meta[k]={role:S.role,time:Date.now()};}
 function rel(ts){if(!ts)return'';const d=Date.now()-ts;if(d<60000)return'just now';if(d<3600000)return Math.floor(d/60000)+'m ago';return Math.floor(d/3600000)+'h ago';}
+function gnum(str){return parseFloat((str||'0').replace(/[$,K,M]/gi,s=>s==='K'?'000':s==='M'?'000000':''))||0;}
 
 function el(tag,a,...kids){
   const e=document.createElement(tag);
@@ -116,24 +109,25 @@ function fw(t,c,span,req){const d=el('div',{css:span?{gridColumn:'1/-1'}:{}});d.
 function dv(){return el('div',{cls:'divider'});}
 function tog(opts,cur,cb){
   const w=el('div',{css:{display:'flex',gap:'6px'}});
-  opts.forEach(v=>{const a=cur===v;const b=el('button',{css:{flex:'1',padding:'7px',background:a?T:'#fff',color:a?'#fff':v==='no'||v==='No'?'#64748b':'#1a1a1a',border:`1px solid ${a?T:'#e2e8f0'}`,borderRadius:'6px',cursor:'pointer',fontFamily:'inherit',fontSize:'13px',fontWeight:a?'500':'400'}},v);b.addEventListener('click',()=>cb(v));w.appendChild(b);});
+  opts.forEach(v=>{const a=cur===v;const b=el('button',{css:{flex:'1',padding:'7px',background:a?T:'#fff',color:a?'#fff':'#334155',border:`1px solid ${a?T:'#e2e8f0'}`,borderRadius:'6px',cursor:'pointer',fontFamily:'inherit',fontSize:'13px',fontWeight:a?'500':'400'}},v);b.addEventListener('click',()=>cb(v));w.appendChild(b);});
   return w;
 }
-function chkGroup(options,selected,cb){
-  const w=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'6px'}});
+function chips(options,selected,cb){
+  const w=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'5px',marginTop:'4px'}});
   options.forEach(o=>{
     const active=selected.includes(o);
-    const b=el('button',{css:{padding:'5px 11px',borderRadius:'20px',fontSize:'12px',cursor:'pointer',fontFamily:'inherit',fontWeight:active?'500':'400',background:active?TL:'#f8fafc',color:active?TD:'#64748b',border:`1px solid ${active?T:'#e2e8f0'}`}},o);
+    const b=el('button',{cls:'chip',css:{background:active?TL:'#f8fafc',color:active?TD:'#64748b',border:`1px solid ${active?T:'#e2e8f0'}`}},o);
     b.addEventListener('click',()=>{const ns=selected.includes(o)?selected.filter(x=>x!==o):[...selected,o];cb(ns);});
     w.appendChild(b);
   });
   return w;
 }
+
 function compl(k){
   const f=S.f;
   if(k==='s1')return f.pName&&f.industry&&f.size&&f.gmv?'done':f.pName?'partial':'empty';
   if(k==='s2')return f.champ.n&&f.champ.e?'done':f.champ.n?'partial':'empty';
-  if(k==='s3')return S.ctxSum?'done':(f.notes||S.cFiles.length)?'partial':'empty';
+  if(k==='s3')return f.notes?'partial':'empty';
   if(k==='s4')return f.kybStatus&&f.regulatoryVertical?'done':f.kybStatus?'partial':'empty';
   if(k==='s5')return f.intCmplx&&f.integrationType?'done':f.intCmplx?'partial':'empty';
   if(k==='s6')return(S.objectives.some(o=>o.v)&&f.ttv)?'done':(S.objectives.some(o=>o.v)||f.ttv)?'partial':'empty';
@@ -141,18 +135,14 @@ function compl(k){
   return'empty';
 }
 function sdot(k){const s=compl(k);const c=s==='done'?T:s==='partial'?'#93C5FD':'#cbd5e1';return el('span',{cls:'dot',css:{background:c}});}
-function mtag(k){
-  const m=S.meta[k];if(!m)return null;
-  const bg=m.role==='Sales'?TL:'#f0fdf4';const c=m.role==='Sales'?TD:'#166534';
-  return el('span',{cls:'tag',css:{background:bg,color:c}},m.role+' · '+rel(m.time));
-}
+function mtag(k){const m=S.meta[k];if(!m)return null;const bg=m.role==='Sales'?TL:'#f0fdf4';const c=m.role==='Sales'?TD:'#166534';return el('span',{cls:'tag',css:{background:bg,color:c}},m.role+' · '+rel(m.time));}
 
 function section(k,ico,title,fn){
   const open=S.open[k];
   const w=el('div',{cls:'section'});
   const hdr=el('button',{cls:'section-hdr'});
   hdr.appendChild(ic(ico,{color:T,fontSize:'17px',flexShrink:'0'}));
-  hdr.appendChild(el('span',{css:{fontWeight:'500',fontSize:'13px',flex:'1',color:'#1a1a1a'}},title));
+  hdr.appendChild(el('span',{css:{fontWeight:'500',fontSize:'13px',flex:'1',color:'#0f172a'}},title));
   const mt=mtag(k);if(mt)hdr.appendChild(mt);
   hdr.append(sdot(k),ic(open?'chevron-up':'chevron-down',{color:'#94a3b8',fontSize:'14px',flexShrink:'0'}));
   hdr.addEventListener('click',()=>{S.open[k]=!open;render();});
@@ -166,19 +156,17 @@ function s1(){
   const tW=el('div',{});tW.appendChild(lbl('Client type',true));tW.appendChild(tog(['Direct','Channel'],S.f.pType,v=>{S.f.pType=v;track('s1');render();}));
   const dW=el('div',{});dW.appendChild(lbl('Expected start date'));const di=el('input',{type:'date'});di.value=S.f.sd;di.addEventListener('change',ev=>{S.f.sd=ev.target.value;track('s1');});dW.appendChild(di);
   g.append(
-    fw('Partner / company name',inp(S.f.pName,'Acme MSP Corp',v=>{S.f.pName=v;track('s1');}),false,true),
-    tW,
+    fw('Partner / company name',inp(S.f.pName,'Acme MSP Corp',v=>{S.f.pName=v;track('s1');}),false,true),tW,
     fw('Industry / vertical',drp(S.f.industry,['MSP / IT Services','FinTech','Professional Services','Healthcare','Legal','Education','Retail & eCommerce','Manufacturing','Other'],v=>{S.f.industry=v;track('s1');}),false,true),
     fw('Company size',drp(S.f.size,['1–50 employees','51–200 employees','201–1,000 employees','1,000+ employees'],v=>{S.f.size=v;track('s1');}),false,true),
-    fw('Contract value (ARR)',inp(S.f.cv,'e.g. $48,000',v=>{S.f.cv=v;track('s1');})),
-    dW
+    fw('Contract value (ARR)',inp(S.f.cv,'e.g. $48,000',v=>{S.f.cv=v;track('s1');})),dW,
+    fw('Monthly payment volume (GMV)',inp(S.f.gmv,'e.g. $250,000',v=>{S.f.gmv=v;track('s1');}),true,true)
   );
-  g.appendChild(fw('Monthly payment volume (GMV)',inp(S.f.gmv,'e.g. $250,000/month',v=>{S.f.gmv=v;track('s1');}),true,true));
-  const pmW=el('div',{cls:'span2'});pmW.appendChild(lbl('Payment mix'));
-  pmW.appendChild(chkGroup(['Credit / Debit Card','ACH / Bank Transfer','International','Crypto','Buy Now Pay Later'],S.f.paymentMix,v=>{S.f.paymentMix=v;track('s1');}));
-  g.appendChild(pmW);
-  g.append(fw('Expected volume ramp',drp(S.f.volumeRamp,['Immediate — full volume at launch','Gradual — 30% / 60% / 100% over 3 months','Slow — pilot first, scale in 6+ months'],v=>{S.f.volumeRamp=v;track('s1');}),true));
-  g.append(fw('GMV at 30 days',inp(S.f.gmv30,'$50,000',v=>{S.f.gmv30=v;track('s1');})),fw('GMV at 60 days',inp(S.f.gmv60,'$150,000',v=>{S.f.gmv60=v;track('s1');})),fw('GMV at 90 days',inp(S.f.gmv90,'$250,000',v=>{S.f.gmv90=v;track('s1');})));
+  const pmW=el('div',{cls:'span2'});pmW.appendChild(lbl('Payment mix'));pmW.appendChild(chips(['Credit / Debit Card','ACH / Bank Transfer','International','Buy Now Pay Later','Crypto'],S.f.paymentMix,v=>{S.f.paymentMix=v;track('s1');}));g.appendChild(pmW);
+  g.append(fw('Expected volume ramp',drp(S.f.volumeRamp,['Immediate — full volume at launch','Gradual — 30%/60%/100% over 3 months','Slow — pilot first, scale in 6+ months'],v=>{S.f.volumeRamp=v;track('s1');}),true));
+  const proj=el('div',{cls:'span2'});proj.appendChild(lbl('GMV projections'));const pg=el('div',{cls:'g3'});
+  [['gmv30','Day 30 target'],['gmv60','Day 60 target'],['gmv90','Day 90 target']].forEach(([k,ph])=>{const d=el('div',{});d.appendChild(lbl(ph));d.appendChild(inp(S.f[k],'$0',v=>{S.f[k]=v;track('s1');}));pg.appendChild(d);});
+  proj.appendChild(pg);g.appendChild(proj);
   return g;
 }
 
@@ -190,7 +178,6 @@ function stkB(lb,ref,rk,ico){
   [['n','Full name'],['p','Phone'],['e','Email']].forEach(([k,ph])=>{const d=el('div',{});d.appendChild(lbl(ph));const i=el('input',{placeholder:ph});i.value=ref[k];i.addEventListener('input',ev=>{S.f[rk][k]=ev.target.value;track('s2');});d.appendChild(i);g.appendChild(d);});
   w.appendChild(g);return w;
 }
-
 function s2(){
   const w=el('div',{});
   w.append(stkB('Champion',S.f.champ,'champ','star'),dv(),stkB('Substitute champion',S.f.sub,'sub','user-check'),dv(),stkB('Executive sponsor',S.f.sponsor,'sponsor','briefcase'));
@@ -209,20 +196,8 @@ function s2(){
 function s3(){
   const w=el('div',{});
   w.appendChild(lbl('Sales notes & context — everything the CSM must know'));
-  w.appendChild(txa(S.f.notes,'Conversations, promises made, objections, why they chose Alternative Payments, red flags, competitive context, internal politics, cultural observations...',v=>{S.f.notes=v;track('s3');},'90px'));
-  w.appendChild(el('p',{css:{fontSize:'12px',fontWeight:'500',color:'#64748b',margin:'12px 0 6px'}},'Upload call transcripts, emails, or meeting notes'));
-  w.appendChild(fzone('cFiles'));if(S.cFiles.length)w.appendChild(flist(S.cFiles,'cFiles'));
-  const can=S.f.notes||S.cFiles.length;
-  const pb=el('button',{cls:'btn'+(can&&!S.procCtx?' btn-primary':''),css:{marginTop:'10px'}});
-  pb.disabled=!can||S.procCtx;
-  if(S.procCtx){const sp=el('span',{cls:'spin',css:{width:'14px',height:'14px',border:'2px solid rgba(255,255,255,.3)',borderTopColor:'#fff',borderRadius:'50%',display:'inline-block'}});pb.append(sp,'Processing...');}
-  else pb.append(ic('sparkles',{fontSize:'14px',color:can?'#fff':'#94a3b8'}),'Process with AI');
-  pb.addEventListener('click',processCtx);w.appendChild(pb);
-  if(S.ctxSum){
-    w.appendChild(dv());
-    const ah=el('div',{css:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}});ah.append(ic('robot',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',fontWeight:'500',color:T}},'AI account intelligence — review & edit before sign-off'));w.appendChild(ah);
-    const sta=el('textarea',{css:{minHeight:'110px',background:TL,borderColor:T+'40',color:TD,fontSize:'12px',lineHeight:'1.6'}});sta.value=S.ctxSum;sta.addEventListener('input',ev=>{S.ctxSum=ev.target.value;track('s3');});w.appendChild(sta);
-  }
+  w.appendChild(txa(S.f.notes,'Conversations, promises made, objections, why they chose Alternative Payments, red flags, competitive context, internal politics, cultural observations, key concerns raised...',v=>{S.f.notes=v;track('s3');},'90px'));
+  w.appendChild(el('p',{css:{fontSize:'12px',color:'#94a3b8',marginTop:'8px',lineHeight:'1.5'}},'Tip: be specific — mention any price sensitivity, integration concerns, timeline pressure, or relationship dynamics that will affect the onboarding.'));
   return w;
 }
 
@@ -231,10 +206,9 @@ function s4(){
   g.append(
     fw('KYB status',drp(S.f.kybStatus,['Not started','Submitted — pending review','In review','Approved','Additional docs required'],v=>{S.f.kybStatus=v;track('s4');}),false,true),
     fw('Regulatory vertical',drp(S.f.regulatoryVertical,['Standard','Healthcare (HIPAA)','Legal (Trust accounts)','Education','Government','Cannabis','Other regulated'],v=>{S.f.regulatoryVertical=v;track('s4');}),false,true),
-    fw('PCI compliance level',drp(S.f.pciLevel,['Level 1 — highest volume','Level 2','Level 3','Level 4 — lowest volume','SAQ only','Not assessed yet'],v=>{S.f.pciLevel=v;track('s4');})),
-  );
-  const unW=el('div',{cls:'span2'});unW.appendChild(lbl('Underwriting notes or special requirements'));unW.appendChild(txa(S.f.underwritingNotes,'e.g. High-risk vertical, elevated chargeback threshold needed, custom MCC code, cross-border requirements...',v=>{S.f.underwritingNotes=v;track('s4');},'60px'));
-  g.appendChild(unW);
+    fw('PCI compliance level',drp(S.f.pciLevel,['Level 1 (highest volume)','Level 2','Level 3','Level 4','SAQ only','Not assessed yet'],v=>{S.f.pciLevel=v;track('s4');})
+  ));
+  const unW=el('div',{cls:'span2'});unW.appendChild(lbl('Underwriting notes or special requirements'));unW.appendChild(txa(S.f.underwritingNotes,'e.g. High-risk vertical, elevated chargeback threshold needed, custom MCC code, cross-border requirements...',v=>{S.f.underwritingNotes=v;track('s4');},'60px'));g.appendChild(unW);
   return g;
 }
 
@@ -242,19 +216,19 @@ function s5(){
   const w=el('div',{css:{display:'flex',flexDirection:'column',gap:'12px'}});
   const g=el('div',{cls:'g2'});
   g.append(
-    fw('Integration type',drp(S.f.integrationType,['API-first (direct integration)','Embedded payments (iFrame / SDK)','White-label platform','PSA plugin / connector','Direct portal access','Hybrid'],v=>{S.f.integrationType=v;track('s5');}),false,true),
+    fw('Integration type',drp(S.f.integrationType,['API-first (direct integration)','Embedded payments (iFrame / SDK)','White-label platform','PSA plugin / connector','Portal access only','Hybrid'],v=>{S.f.integrationType=v;track('s5');}),false,true),
     fw('Integration complexity',drp(S.f.intCmplx,['Low — portal only, no integration','Medium — 1–2 system integrations','High — full API + ERP integrations','Enterprise — multi-system, custom build'],v=>{S.f.intCmplx=v;track('s5');}),false,true),
     fw('PSA system',drp(S.f.psaSystem,['ConnectWise Manage','Autotask / Datto','HaloPSA','Syncro','Kaseya BMS','N-able','None','Other'],v=>{S.f.psaSystem=v;track('s5');})),
     fw('Accounting system',drp(S.f.accountingSystem,['QuickBooks Online','QuickBooks Desktop','Xero','NetSuite','Sage','FreshBooks','Microsoft Dynamics','None','Other'],v=>{S.f.accountingSystem=v;track('s5');})),
     fw('Reconciliation format',drp(S.f.reconciliationFormat,['Standard AP format','Custom CSV feed','ERP direct sync','Manual review only','Not required at launch'],v=>{S.f.reconciliationFormat=v;track('s5');}))
   );
-  const whW=el('div',{});whW.appendChild(lbl('Webhook / real-time notifications required?'));whW.appendChild(tog(['yes','no'],S.f.webhookRequired,v=>{S.f.webhookRequired=v;track('s5');}));g.appendChild(whW);
+  const whW=el('div',{});whW.appendChild(lbl('Webhooks / real-time notifications required?'));whW.appendChild(tog(['yes','no'],S.f.webhookRequired,v=>{S.f.webhookRequired=v;track('s5');}));g.appendChild(whW);
   w.appendChild(g);
   const lw=el('div',{});lw.appendChild(lbl('Migrating from a legacy processor?'));lw.appendChild(tog(['yes','no'],S.f.legacyMig,v=>{S.f.legacyMig=v;track('s5');render();}));
   if(S.f.legacyMig==='yes'){
-    lw.appendChild(el('p',{css:{fontSize:'12px',fontWeight:'500',color:'#64748b',margin:'10px 0 5px'}},'Legacy processors / payment systems to migrate from'));
+    lw.appendChild(el('p',{css:{fontSize:'12px',fontWeight:'500',color:'#64748b',margin:'10px 0 5px'}},'Legacy processors to migrate from'));
     if(!S.systems.length)S.systems.push({id:uid(),v:''});
-    S.systems.forEach(sys=>{const row=el('div',{css:{display:'flex',gap:'7px',marginBottom:'5px',alignItems:'center'}});const i=el('input',{placeholder:'e.g. Stripe, PayPal, Authorize.net, Square...'});i.value=sys.v;i.addEventListener('input',ev=>{sys.v=ev.target.value;track('s5');});const rm=el('button',{cls:'rm-btn'});rm.appendChild(ic('x',{fontSize:'13px'}));rm.addEventListener('click',()=>{S.systems=S.systems.filter(x=>x.id!==sys.id);if(!S.systems.length)S.systems.push({id:uid(),v:''});render();});row.append(i,rm);lw.appendChild(row);});
+    S.systems.forEach(sys=>{const row=el('div',{cls:'add-row'});const i=el('input',{placeholder:'e.g. Stripe, PayPal, Authorize.net, Square...'});i.value=sys.v;i.addEventListener('input',ev=>{sys.v=ev.target.value;track('s5');});const rm=el('button',{cls:'rm-btn'});rm.appendChild(ic('x',{fontSize:'13px'}));rm.addEventListener('click',()=>{S.systems=S.systems.filter(x=>x.id!==sys.id);if(!S.systems.length)S.systems.push({id:uid(),v:''});render();});row.append(i,rm);lw.appendChild(row);});
     const as=el('button',{cls:'btn',css:{marginTop:'4px'}});as.append(ic('plus',{fontSize:'13px'}),'Add processor');as.addEventListener('click',()=>{S.systems.push({id:uid(),v:''});render();});lw.appendChild(as);
   }
   const td=el('div',{});td.append(lbl('Full current tech stack'),inp(S.f.tools,'e.g. ConnectWise + QuickBooks + Azure AD + custom billing...',v=>{S.f.tools=v;track('s5');}));
@@ -263,154 +237,169 @@ function s5(){
 
 function s6(){
   const w=el('div',{css:{display:'flex',flexDirection:'column',gap:'12px'}});
-  const ow=el('div',{});ow.appendChild(el('p',{css:{fontSize:'12px',fontWeight:'500',color:'#64748b',marginBottom:'6px'}},'Business objectives'));
+  const ow=el('div',{});ow.appendChild(el('p',{css:{fontSize:'11px',fontWeight:'500',color:'#64748b',marginBottom:'6px'}},'Business objectives'));
   if(!S.objectives.length)S.objectives.push({id:uid(),v:''});
-  S.objectives.forEach(obj=>{const row=el('div',{css:{display:'flex',gap:'7px',marginBottom:'5px',alignItems:'center'}});const i=el('input',{placeholder:'e.g. Eliminate manual payment reconciliation, reduce DSO by 15 days...'});i.value=obj.v;i.addEventListener('input',ev=>{obj.v=ev.target.value;track('s6');});const rm=el('button',{cls:'rm-btn'});rm.appendChild(ic('x',{fontSize:'13px'}));rm.addEventListener('click',()=>{S.objectives=S.objectives.filter(x=>x.id!==obj.id);if(!S.objectives.length)S.objectives.push({id:uid(),v:''});render();});row.append(i,rm);ow.appendChild(row);});
+  S.objectives.forEach(obj=>{const row=el('div',{cls:'add-row'});const i=el('input',{placeholder:'e.g. Eliminate manual payment reconciliation, reduce DSO by 15 days...'});i.value=obj.v;i.addEventListener('input',ev=>{obj.v=ev.target.value;track('s6');});const rm=el('button',{cls:'rm-btn'});rm.appendChild(ic('x',{fontSize:'13px'}));rm.addEventListener('click',()=>{S.objectives=S.objectives.filter(x=>x.id!==obj.id);if(!S.objectives.length)S.objectives.push({id:uid(),v:''});render();});row.append(i,rm);ow.appendChild(row);});
   const ao=el('button',{cls:'btn',css:{marginTop:'4px'}});ao.append(ic('plus',{fontSize:'13px'}),'Add objective');ao.addEventListener('click',()=>{S.objectives.push({id:uid(),v:''});render();});ow.appendChild(ao);w.appendChild(ow);
-
   const td=el('div',{});td.append(lbl('Time to value expectation',true),drp(S.f.ttv,['Within 2 weeks — aggressive','Within 1 month','Within 3 months','Within 6 months','Flexible / no hard deadline'],v=>{S.f.ttv=v;track('s6');}));w.appendChild(td);
-
-  const acW=el('div',{});acW.appendChild(lbl('Activation criteria — what counts as "live"?'));
-  acW.appendChild(chkGroup(['First payment processed','First reconciliation completed','Volume above threshold','Full team trained & certified','Integration stable 30 days','First invoice paid via AP','Custom activation milestone'],S.f.activationCriteria,v=>{S.f.activationCriteria=v;track('s6');}));
-  w.appendChild(acW);
-
-  w.appendChild(lbl('Early wins — success at Week 1 / Month 1 / Month 3'));
-  w.appendChild(txa(S.f.earlyWins,'e.g. Week 1: First payment processed end-to-end. Month 1: 80% of payment volume migrated, team trained. Month 3: Full reconciliation automated, DSO reduced.',v=>{S.f.earlyWins=v;track('s6');},'70px'));
-
-  const escW=el('div',{css:{background:'#fffbeb',border:'1px solid #fde68a',borderRadius:'8px',padding:'12px'}});
-  escW.appendChild(el('p',{css:{fontSize:'12px',fontWeight:'500',color:'#92400e',marginBottom:'8px',display:'flex',alignItems:'center',gap:'5px'}},ic('alert-triangle',{fontSize:'14px',color:'#d97706'}),'Escalation triggers — conditions requiring senior intervention'));
-  const escDefaults='No integration progress by Day 14\nChampion unreachable for 5+ business days\nPayment volume below 20% of projected by Day 30\nKYB or compliance issue unresolved at Day 7\nTechnical blocker requiring Engineering escalation';
-  const escTa=el('textarea',{css:{fontSize:'12px',minHeight:'80px',background:'#fff',borderColor:'#fde68a',lineHeight:'1.6'}});escTa.value=S.f.escalationNotes||escDefaults;escTa.addEventListener('input',ev=>{S.f.escalationNotes=ev.target.value;track('s6');});escW.appendChild(escTa);
-  if(!S.f.escalationNotes)S.f.escalationNotes=escDefaults;
-  w.appendChild(escW);
+  const acW=el('div',{});acW.appendChild(lbl('Activation criteria — what counts as fully live?'));acW.appendChild(chips(['First payment processed','First reconciliation completed','Volume above threshold','Full team trained & certified','Integration stable 30 days','First invoice paid via AP'],S.f.activationCriteria,v=>{S.f.activationCriteria=v;track('s6');}));w.appendChild(acW);
+  w.appendChild(lbl('Early wins — success at Week 1 / Month 1 / Month 3'));w.appendChild(txa(S.f.earlyWins,'e.g. Week 1: First payment processed end-to-end. Month 1: 80% of volume migrated. Month 3: Full reconciliation automated.',v=>{S.f.earlyWins=v;track('s6');},'65px'));
+  const escWrap=el('div',{css:{background:'#fffbeb',border:'1px solid #fde68a',borderLeft:'3px solid #f59e0b',borderRadius:'var(--radius)',padding:'12px 14px'}});
+  escWrap.appendChild(el('p',{css:{fontSize:'11px',fontWeight:'600',color:'#92400e',marginBottom:'8px',display:'flex',alignItems:'center',gap:'5px'}},ic('alert-triangle',{fontSize:'14px',color:'#d97706'}),'Escalation triggers'));
+  const defEsc='No integration activity by Day 14\nChampion unreachable for 5+ business days\nPayment volume below 20% of projected by Day 30\nKYB unresolved at Day 7\nTechnical blocker requiring Engineering escalation';
+  const escTa=el('textarea',{css:{fontSize:'12px',minHeight:'80px',background:'#fff',borderColor:'#fde68a',lineHeight:'1.6'}});escTa.value=S.f.escalationNotes||defEsc;escTa.addEventListener('input',ev=>{S.f.escalationNotes=ev.target.value;track('s6');});if(!S.f.escalationNotes)S.f.escalationNotes=defEsc;escWrap.appendChild(escTa);w.appendChild(escWrap);
   return w;
 }
 
 function s7(){
-  const w=el('div',{});w.appendChild(lbl('Upload API docs, integration specs, or architecture diagrams'));w.appendChild(fzone('tFiles'));if(S.tFiles.length)w.appendChild(flist(S.tFiles,'tFiles'));
-  w.appendChild(dv());w.appendChild(lbl('Technical constraints or environment notes'));w.appendChild(txa(S.f.techNotes,'e.g. Single sign-on required via Azure AD, self-hosted environment, firewall IP whitelist needed, rate limit constraints...',v=>{S.f.techNotes=v;track('s7');},'60px'));return w;
-}
-
-function fzone(target){
-  const fa=el('div',{cls:'file-zone'});const fi=el('input',{type:'file',multiple:'true',accept:'.txt,.pdf,.md,.eml,.csv,.docx',css:{display:'none'}});fa.appendChild(fi);
-  fa.append(ic('cloud-upload',{fontSize:'24px',color:'#94a3b8',display:'block',margin:'0 auto 6px'}),el('p',{css:{fontSize:'13px',color:'#64748b',margin:'0'}},'Click or drag & drop'),el('p',{css:{fontSize:'11px',color:'#94a3b8',margin:'3px 0 0'}},'.pdf .txt .md .eml .docx .csv'));
+  const w=el('div',{});
+  w.appendChild(lbl('Upload technical documentation (optional)'));
+  const fa=el('div',{cls:'file-zone'});const fi=el('input',{type:'file',multiple:'true',accept:'.txt,.pdf,.md,.docx,.csv',css:{display:'none'}});fa.appendChild(fi);
+  fa.append(ic('cloud-upload',{fontSize:'22px',color:'#94a3b8',display:'block',margin:'0 auto 5px'}),el('p',{css:{fontSize:'12px',color:'#64748b',margin:'0'}},'API docs, integration specs, architecture diagrams'),el('p',{css:{fontSize:'10px',color:'#94a3b8',margin:'3px 0 0'}},'.pdf .txt .md .docx .csv'));
   fa.addEventListener('click',()=>fi.click());fa.addEventListener('dragover',e=>{e.preventDefault();fa.style.borderColor=T;});fa.addEventListener('dragleave',()=>fa.style.borderColor='');
-  fa.addEventListener('drop',async e=>{e.preventDefault();fa.style.borderColor='';for(const f of[...e.dataTransfer.files])await readF(f,target);render();});
-  fi.addEventListener('change',async ev=>{for(const f of[...ev.target.files])await readF(f,target);render();});return fa;
-}
-function flist(files,key){
-  const fl=el('div',{css:{marginTop:'8px',display:'flex',flexDirection:'column',gap:'4px'}});
-  files.forEach(f=>{const row=el('div',{cls:'file-item'});row.append(ic('file-text',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',flex:'1'}},f.name));const rm=el('button',{css:{background:'none',border:'none',cursor:'pointer',padding:'0',display:'flex'}});rm.appendChild(ic('x',{fontSize:'13px',color:'#94a3b8'}));rm.addEventListener('click',()=>{S[key]=S[key].filter(x=>x.name!==f.name);render();});row.appendChild(rm);fl.appendChild(row);});return fl;
-}
-async function readF(file,target){
-  const arr=S[target];if(arr.find(f=>f.name===file.name))return;
-  return new Promise(res=>{const r=new FileReader();if(file.type==='application/pdf'){r.onload=e=>{arr.push({name:file.name,b64:e.result.split(',')[1],isPdf:true});res();};r.readAsDataURL(file);}else{r.onload=e=>{arr.push({name:file.name,text:e.result,isPdf:false});res();};r.readAsText(file);}});
+  fa.addEventListener('drop',e=>{e.preventDefault();fa.style.borderColor='';[...e.dataTransfer.files].forEach(f=>S.tFiles.push({name:f.name}));render();});
+  fi.addEventListener('change',ev=>{[...ev.target.files].forEach(f=>S.tFiles.push({name:f.name}));render();});
+  w.appendChild(fa);
+  if(S.tFiles.length){const fl=el('div',{css:{marginTop:'8px',display:'flex',flexDirection:'column',gap:'4px'}});S.tFiles.forEach(f=>{const row=el('div',{cls:'file-item'});row.append(ic('file-text',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',flex:'1'}},f.name));const rm=el('button',{css:{background:'none',border:'none',cursor:'pointer',padding:'0',display:'flex'}});rm.appendChild(ic('x',{fontSize:'13px',color:'#94a3b8'}));rm.addEventListener('click',()=>{S.tFiles=S.tFiles.filter(x=>x.name!==f.name);render();});row.appendChild(rm);fl.appendChild(row);});w.appendChild(fl);}
+  w.appendChild(dv());w.appendChild(lbl('Technical constraints or environment notes'));w.appendChild(txa(S.f.techNotes,'e.g. SSO via Azure AD required, self-hosted environment, firewall IP whitelist needed...',v=>{S.f.techNotes=v;track('s7');},'55px'));
+  return w;
 }
 
-function apiHdrs(){return{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'};}
-
-async function processCtx(){
-  if(S.procCtx)return;S.procCtx=true;render();
-  const content=[];
-  if(S.f.notes)content.push({type:'text',text:'SALES NOTES:\n'+S.f.notes});
-  S.cFiles.forEach(f=>{if(f.isPdf)content.push({type:'document',source:{type:'base64',media_type:'application/pdf',data:f.b64}});else content.push({type:'text',text:'FILE: '+f.name+'\n'+f.text});});
-  content.push({type:'text',text:'You are a payments industry sales intelligence analyst. Extract key intelligence from this account context. Return ONLY valid JSON: {"summary":"2-3 sentence executive summary including payments opportunity","keyPainPoints":["p1","p2","p3"],"decisionDynamics":"who holds authority and how decisions are made","competitiveContext":"what processors they use now and alternatives considered","paymentsInsights":"specific observations about their payment workflow maturity","culturalNotes":"communication style and urgency","risks":["r1","r2"],"opportunities":["o1","o2"],"csmRecommendations":"specific advice for CSM going into kickoff"}'});
-  try{
-    const d=await(await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:apiHdrs(),body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:900,system:'Payments industry sales intelligence analyst. Return ONLY valid JSON, no markdown.',messages:[{role:'user',content}]})})).json();
-    const txt=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
-    const p=JSON.parse(txt.replace(/```json|```/g,'').trim());
-    S.ctxSum=`SUMMARY\n${p.summary}\n\nKEY PAIN POINTS\n${(p.keyPainPoints||[]).join(' · ')}\n\nDECISION DYNAMICS\n${p.decisionDynamics}\n\nCOMPETITIVE CONTEXT\n${p.competitiveContext}\n\nPAYMENTS INSIGHTS\n${p.paymentsInsights||'Not specified'}\n\nCULTURAL NOTES\n${p.culturalNotes}\n\nRISKS\n${(p.risks||[]).join(' · ')}\n\nOPPORTUNITIES\n${(p.opportunities||[]).join(' · ')}\n\nCSM RECOMMENDATIONS\n${p.csmRecommendations}`;
-    track('s3');
-  }catch(e){S.ctxSum='Could not process — check API key and try again.';}
-  S.procCtx=false;render();
-}
-
-async function generate(){
-  S.view='generating';S.genStep='Compiling account data...';S.err='';render();
+// ── SMART PLAN GENERATOR (no API needed) ────────────────────────────────────
+function generatePlan(){
   const f=S.f;
-  const data=`PARTNER: ${f.pName} | ${f.pType} | ${f.industry} | ${f.size}
-CONTRACT: ${f.cv||'N/A'} | START: ${f.sd||'TBD'}
-GMV: ${f.gmv||'Not specified'}/month | PAYMENT MIX: ${f.paymentMix.join(', ')||'Not specified'}
-VOLUME RAMP: ${f.volumeRamp||'Not specified'}
-GMV PROJECTIONS: 30d $${f.gmv30||'TBD'} | 60d $${f.gmv60||'TBD'} | 90d $${f.gmv90||'TBD'}
-CHAMPION: ${f.champ.n||'TBD'}${f.champ.e?' <'+f.champ.e+'>':''}${f.champ.p?' | '+f.champ.p:''}
-SUBSTITUTE: ${f.sub.n||'TBD'}${f.sub.e?' <'+f.sub.e+'>':''}
-SPONSOR: ${f.sponsor.n||'TBD'}${f.sponsor.e?' <'+f.sponsor.e+'>':''}
-${S.others.length?'OTHERS: '+S.others.map(s=>s.name+(s.role?' ('+s.role+')':'')).join(', '):''}
-KYB STATUS: ${f.kybStatus||'Not specified'} | REGULATORY: ${f.regulatoryVertical||'Standard'}
-PCI LEVEL: ${f.pciLevel||'Not assessed'} | UNDERWRITING: ${f.underwritingNotes||'None'}
-INTEGRATION TYPE: ${f.integrationType||'Not specified'} | COMPLEXITY: ${f.intCmplx||'Not specified'}
-PSA: ${f.psaSystem||'None'} | ACCOUNTING: ${f.accountingSystem||'Not specified'}
-RECONCILIATION: ${f.reconciliationFormat||'Standard'} | WEBHOOKS: ${f.webhookRequired}
-LEGACY MIGRATION: ${f.legacyMig==='yes'?'Yes — '+(S.systems.map(s=>s.v).filter(Boolean).join(', ')||'TBD'):'No'}
-FULL TECH STACK: ${f.tools||'Not specified'}
-OBJECTIVES: ${S.objectives.map(o=>o.v).filter(Boolean).join('; ')||'Not specified'}
-TTV: ${f.ttv||'Not specified'}
-ACTIVATION CRITERIA: ${f.activationCriteria.join(', ')||'Standard'}
-EARLY WINS: ${f.earlyWins||'Not specified'}
-ESCALATION TRIGGERS: ${f.escalationNotes||'Standard triggers'}
-${S.tFiles.length?'TECH DOCS: '+S.tFiles.map(t=>t.name).join(', '):''}${f.techNotes?'\nTECH NOTES: '+f.techNotes:''}
-APPROVED BY: ${S.signoff?.name||'N/A'} at ${S.signoff?new Date(S.signoff.time).toLocaleString():'N/A'}
-${S.csmNotes?'CSM OBSERVATIONS:\n'+S.csmNotes:''}${S.ctxSum?'\nACCOUNT INTELLIGENCE:\n'+S.ctxSum:''}`.trim();
+  const objs=S.objectives.map(o=>o.v).filter(Boolean);
+  const sys=S.systems.map(s=>s.v).filter(Boolean);
+  const gmvVal=gnum(f.gmv);
+  const isComplex=f.intCmplx?.includes('High')||f.intCmplx?.includes('Enterprise');
+  const isMedium=f.intCmplx?.includes('Medium');
+  const isApi=f.integrationType?.includes('API');
+  const isPsa=f.integrationType?.includes('PSA');
+  const hasLegacy=f.legacyMig==='yes';
+  const champFirst=f.champ.n?f.champ.n.split(' ')[0]:'the team';
 
-  setTimeout(()=>{S.genStep='Building onboarding intelligence...';render();},800);
-  setTimeout(()=>{S.genStep='Calculating risk & resource allocation...';render();},1800);
+  // Risk
+  let rScore=0;const rFactors=[];const cFlags=[];
+  if(isComplex){rScore+=2;rFactors.push('Complex multi-system integration — engineering involvement required');}
+  else if(isMedium){rScore+=1;}
+  if(hasLegacy){rScore+=1;rFactors.push(`Legacy migration from ${sys.join(', ')||'current processor'} — parallel-run required to avoid downtime`);}
+  if(f.kybStatus&&f.kybStatus!=='Approved'){rScore+=1;rFactors.push(`KYB status: ${f.kybStatus} — critical path blocker for payment processing`);cFlags.push(`KYB ${f.kybStatus} — payments cannot be processed until approved`);}
+  if(f.regulatoryVertical&&f.regulatoryVertical!=='Standard'){rScore+=1;cFlags.push(`${f.regulatoryVertical} — verify specific compliance requirements before kickoff`);}
+  if(gmvVal>500000){rScore+=1;rFactors.push(`High GMV ($${f.gmv}/month) — elevated monitoring required during migration window`);}
+  if(f.paymentMix.includes('International')){rScore+=1;rFactors.push('International payments require additional currency and cross-border compliance configuration');}
+  const riskLevel=rScore>=4?'High':rScore>=2?'Medium':'Low';
 
-  try{
-    const d=await(await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:apiHdrs(),body:JSON.stringify({
-      model:'claude-sonnet-4-20250514',max_tokens:1800,
-      system:`You are an expert payments onboarding strategist at a B2B payments platform. Analyze this partner profile and return ONLY valid JSON:
-{"executiveSummary":{"accountSnapshot":"2-3 sentences including GMV opportunity","whyTheyBought":"core buying motivation specific to payments","revenueOpportunity":"GMV potential, growth trajectory, and strategic value","criticalSuccessFactors":["f1","f2","f3"],"watchOuts":["w1","w2"],"csmBriefing":"3-4 specific things CSM must know before kickoff call"},"riskLevel":"Low|Medium|High","riskFactors":["payments-specific risk 1","risk 2"],"complianceFlags":["flag1","flag2"],"resourceRecommendation":{"tier":"Self-serve|Standard|Dedicated|Enterprise","team":["role1","role2"],"rationale":"why this resource level based on GMV and complexity"},"estimatedTimeToValue":"X weeks","weeklyMilestones":[{"week":"Week 1–2","phase":"name","tasks":["t1","t2"]},{"week":"Week 3–4","phase":"name","tasks":["t1","t2"]},{"week":"Week 5–6","phase":"name","tasks":["t1","t2"]},{"week":"Week 7–8","phase":"name","tasks":["t1","t2"]}],"activationMilestones":{"week1":"specific milestone","month1":"specific milestone","month3":"specific milestone"},"escalationTriggers":["specific trigger 1","specific trigger 2","specific trigger 3"],"earlyWins":["Week 1 win","Month 1 win","Month 3 win"],"priorityActions":[{"priority":1,"action":"action title","rationale":"one sentence","owner":"CSM|Sales|Engineering|Partner"},{"priority":2,"action":"action title","rationale":"one sentence","owner":"CSM|Sales|Engineering|Partner"},{"priority":3,"action":"action title","rationale":"one sentence","owner":"CSM|Sales|Engineering|Partner"}],"kickoffEmail":{"subject":"subject","body":"2 paragraph professional email"},"successMetrics":["payments-specific metric 1","metric 2","metric 3"]}`,
-      messages:[{role:'user',content:'Generate complete handover for this payments partner:\n'+data}]
-    })})).json();
-    const txt=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
-    S.result=JSON.parse(txt.replace(/```json|```/g,'').trim());
-    S.status='completed';S.view='results';S.tab='summary';render();
-  }catch(e){S.err='Generation failed — check your API key and try again.';S.view='form';render();}
-}
+  // Resources
+  let tier,team,resRationale;
+  if(gmvVal>1000000||f.intCmplx?.includes('Enterprise')){
+    tier='Enterprise';team=['Senior CSM','Integration Engineer','Solutions Architect','Dedicated Account Manager'];
+    resRationale=`${f.gmv}/month GMV and enterprise-grade integration complexity require a full dedicated team with ongoing engineering support.`;
+  }else if(gmvVal>250000||isComplex){
+    tier='Dedicated';team=['CSM','Integration Engineer'];
+    resRationale=`${f.gmv?f.gmv+'/month GMV':'Account volume'}${isComplex?' and complex integration complexity':''} warrant a dedicated CSM with engineering support throughout deployment.`;
+  }else if(gmvVal>50000||isMedium){
+    tier='Standard';team=['CSM'];
+    resRationale='Standard onboarding with a dedicated CSM. Engineering available on-demand if integration blockers arise.';
+  }else{
+    tier='Self-serve';team=['CSM (scheduled check-ins)'];
+    resRationale='Low-complexity integration suitable for guided self-serve onboarding with bi-weekly CSM check-ins.';
+  }
 
-function renderGate(){
-  const w=el('div',{cls:'gate'});
-  const card=el('div',{cls:'gate-card'});
-  const logoRow=el('div',{css:{display:'flex',alignItems:'center',gap:'8px',marginBottom:'1.5rem'}});
-  const lm=el('div',{cls:'logo-mark'});lm.append(el('div',{cls:'logo-bar',css:{background:'#1a1a1a'}}),el('div',{cls:'logo-bar',css:{background:T}}));
-  logoRow.append(lm,el('span',{css:{fontWeight:'600',fontSize:'16px'}},'Alternative Payments'));card.appendChild(logoRow);
-  card.appendChild(el('h1',{css:{fontSize:'22px',fontWeight:'600',marginBottom:'6px'}},'Handover Intelligence'));
-  card.appendChild(el('p',{css:{fontSize:'13px',color:'#64748b',marginBottom:'1.75rem',lineHeight:'1.6'}},'AI-powered Sales → CSM handover platform. Enter your Anthropic API key to get started — the key is stored in your browser session only.'));
-  card.appendChild(el('label',{css:{fontSize:'12px',fontWeight:'500',color:'#475569',display:'block',marginBottom:'6px'}},'Anthropic API key'));
-  const ki=el('input',{type:'password',placeholder:'sk-ant-...',css:{marginBottom:'10px'}});
-  ki.addEventListener('input',ev=>{const v=ev.target.value.trim();btn.disabled=!v;btn.style.opacity=v?'1':'0.4';});
-  card.appendChild(ki);
-  const btn=el('button',{cls:'btn btn-primary btn-full',css:{opacity:'0.4'}});btn.disabled=true;btn.append(ic('arrow-right',{fontSize:'16px',color:'#fff'}),'Start');
-  btn.addEventListener('click',()=>{const k=ki.value.trim();if(!k)return;apiKey=k;sessionStorage.setItem('ap_key',k);render();});
-  card.appendChild(btn);
-  card.appendChild(el('p',{css:{fontSize:'11px',color:'#94a3b8',marginTop:'14px',textAlign:'center',lineHeight:'1.5'}},'Key stored in session only · Never saved to any server · Calls go directly to Anthropic API'));
-  w.appendChild(card);return w;
+  // TTV
+  const ttvWks=f.intCmplx?.includes('Enterprise')?'10–12':isComplex?'8–10':isMedium?'6–8':'3–4';
+
+  // Milestones
+  const milestones=[
+    {week:'Week 1–2',phase:'Discovery & setup',tasks:[
+      `${f.kybStatus==='Approved'?'Confirm KYB status and compliance documentation':'Complete KYB submission and initiate compliance review'}${f.regulatoryVertical&&f.regulatoryVertical!=='Standard'?' — '+f.regulatoryVertical+' requirements':''}`,
+      `Conduct technical kickoff with ${f.champ.n||'Champion'} — align on ${isApi?'API':'integration'} approach, environments, and timeline`,
+      isApi?`Provision sandbox API credentials — share integration documentation and ${f.accountingSystem||'accounting system'} connection specs`:isPsa?`Configure ${f.psaSystem||'PSA'} plugin in sandbox — validate data sync`:'Set up platform access, configure user roles and payment workflows in sandbox'
+    ]},
+    {week:'Week 3–4',phase:hasLegacy?'Integration & migration mapping':'Integration & configuration',tasks:[
+      isApi?`Complete API integration — test payment flows, error handling, and ${f.webhookRequired==='yes'?'webhook delivery':f.reconciliationFormat||'reconciliation'} end-to-end`:`Configure ${f.integrationType||'platform'} integration — run full test transaction suite`,
+      hasLegacy?`Map payment data from ${sys.join(', ')||'legacy processor'} — validate transaction history, recurring payments, and customer records`:`Configure ${f.reconciliationFormat||'reconciliation'} workflow — validate with ${f.accountingSystem||'accounting team'}`,
+      `Train ${f.champ.n||'Champion'} and operations team on core platform workflows and admin functions`
+    ]},
+    {week:'Week 5–6',phase:hasLegacy?'Parallel run & team certification':'UAT & team certification',tasks:[
+      hasLegacy?`Launch parallel processing — route first batch of payments through Alternative Payments while maintaining ${sys[0]||'legacy'} access as fallback`:`Full UAT with live transactions — validate ${f.paymentMix.join(', ')||'payment'} flows, reconciliation, and reporting accuracy`,
+      `Certify full team (${f.size||'all users'}) on platform — confirm activation criteria: ${f.activationCriteria.slice(0,2).join(', ')||'first payment + reconciliation'}`,
+      f.webhookRequired==='yes'?'Validate webhook delivery, retry logic, and failure alerting':'Validate automated reconciliation against '+( f.accountingSystem||'accounting system')+' — confirm zero manual intervention needed'
+    ]},
+    {week:'Week 7–8',phase:'Go-live & stabilization',tasks:[
+      hasLegacy?`Full cutover to Alternative Payments — decommission ${sys.join(', ')||'legacy processor'} and validate 100% volume migrated`:`Go-live — route all ${f.paymentMix.join(', ')||'payment'} volume through Alternative Payments`,
+      'Monitor transaction success rates, reconciliation accuracy, and system performance daily — daily standup with CSM for first 7 days',
+      `Conduct Day 30 executive business review with ${f.sponsor.n||'Executive Sponsor'} — confirm activation milestones and project ${f.gmv90?'$'+f.gmv90:''} Day 90 GMV trajectory`
+    ]}
+  ];
+
+  const earlyWins=[
+    `First ${f.paymentMix[0]||'payment'} processed successfully — ${isApi?'API integration':'platform'} validated end-to-end`,
+    `${f.gmv30?'$'+f.gmv30:f.volumeRamp?.includes('Gradual')?'30%':'80%'} of projected volume migrated — automated reconciliation confirmed with ${f.accountingSystem||'accounting team'}`,
+    `${f.gmv90?'$'+f.gmv90+'/month':'Full'} GMV on Alternative Payments — ${f.activationCriteria.length>0?f.activationCriteria[0]:'manual processing eliminated and team fully certified'}`
+  ];
+
+  const actMilestones={
+    week1:`First live ${f.paymentMix[0]||'payment'} processed — ${f.kybStatus==='Approved'?'KYB clear':'KYB approved'}, sandbox-to-production validated`,
+    month1:`${f.gmv30?'$'+f.gmv30+' GMV achieved':'80% of volume migrated'} — ${f.accountingSystem||'accounting system'} reconciliation confirmed, zero manual intervention`,
+    month3:`${f.gmv90?'$'+f.gmv90+'/month':'Full'} GMV on platform — ${f.activationCriteria.slice(0,2).join(' & ')||'full team certified & automated reconciliation live'}`
+  };
+
+  const escTriggers=(f.escalationNotes||'').split('\n').filter(Boolean).slice(0,4);
+
+  const priorityActions=[
+    {priority:1,action:f.kybStatus&&f.kybStatus!=='Approved'?'Resolve KYB verification immediately':`Schedule technical kickoff with ${f.champ.n||'Champion'}`,rationale:f.kybStatus&&f.kybStatus!=='Approved'?'KYB is the critical path — no payments can be processed until approved. Every day of delay directly extends TTV.':'Technical alignment in Week 1 defines the entire deployment trajectory — delay here compounds downstream.',owner:f.kybStatus&&f.kybStatus!=='Approved'?'Sales':'CSM'},
+    {priority:2,action:isApi?`Provision ${f.pName} API credentials and share sandbox docs`:isPsa?`Configure ${f.psaSystem||'PSA'} connector in sandbox environment`:'Configure platform access and sandbox payment workflows',rationale:`${f.integrationType||'Integration'} has the longest lead time in the deployment — starting immediately prevents Week 3–4 delays.`,owner:tier==='Enterprise'||tier==='Dedicated'?'Engineering':'CSM'},
+    {priority:3,action:hasLegacy?`Map payment data from ${sys[0]||'legacy processor'} and validate migration plan`:`Configure ${f.reconciliationFormat||'reconciliation'} workflow with ${f.accountingSystem||'finance team'}`,rationale:hasLegacy?'Data mapping errors discovered late cause costly rollbacks — validate payment record structure before any migration begins.':'Reconciliation is the primary ROI driver for this partner — demonstrating it early builds confidence and accelerates adoption.',owner:'CSM'}
+  ];
+
+  const successMetrics=[
+    f.gmv90?`$${f.gmv90}/month GMV at Day 90`:'Full payment volume migrated to Alternative Payments',
+    'Transaction success rate ≥ 99.5% sustained over 30 days',
+    f.activationCriteria.includes('First reconciliation completed')?'Reconciliation error rate < 0.1%':'Partner NPS ≥ 8 at Day 30 survey'
+  ];
+
+  const emailSubject=`Welcome to Alternative Payments — ${f.pName} onboarding kickoff`;
+  const emailBody=`Hi ${champFirst},\n\nI'm excited to officially kick off your onboarding with Alternative Payments. Based on everything shared during the sales process, we have a clear path to achieving your goals — ${objs[0]||'streamlining payment operations and eliminating manual reconciliation'}. Our plan is to have you fully live within ${ttvWks} weeks, with your first payment processed by end of Week 2.\n\nYour immediate next step is a 30-minute technical kickoff call to align on the ${f.integrationType||'integration'} approach${f.psaSystem&&f.psaSystem!=='None'?' with your '+f.psaSystem+' environment':''}, ${hasLegacy?'finalize the migration plan from '+(sys[0]||'your current processor')+',':''} and confirm your sandbox access. I'll come prepared with your credentials and a detailed Week-by-Week plan. Please reply with two or three time slots this week and we'll get started immediately.`;
+
+  return{
+    executiveSummary:{
+      accountSnapshot:`${f.pName} is a ${f.size||''} ${f.industry||'technology'} company${f.gmv?' processing approximately '+f.gmv+' in monthly payment volume':''}. They are ${hasLegacy?'migrating from '+(sys.join(' and ')||'their current processor')+' to':'adopting'} Alternative Payments to ${objs[0]||'modernize their payment stack and eliminate manual reconciliation'}.`,
+      whyTheyBought:objs.length>0?objs.join('. '):`Operational efficiency and cost reduction — ${f.pName} selected Alternative Payments to automate reconciliation and reduce manual processing overhead.`,
+      revenueOpportunity:`${f.gmv?f.gmv+'/month current GMV':''} with target of ${f.gmv90?'$'+f.gmv90+'/month by Day 90':'full volume within '+ttvWks+' weeks'}. ${f.paymentMix.length>1?'Multi-channel payment mix ('+f.paymentMix.join(', ')+') presents expansion opportunity across all payment types.':''}`,
+      criticalSuccessFactors:[
+        f.kybStatus==='Approved'?'KYB approved — clear to begin payment processing immediately':`KYB completion is the #1 critical path item — currently ${f.kybStatus||'not started'}`,
+        `${f.champ.n||'Champion'} owns the technical integration — keep aligned on progress weekly`,
+        hasLegacy?`Parallel-run strategy is essential — do not hard-cutover from ${sys[0]||'legacy processor'} without 48h validation window`:`${f.integrationType||'Integration'} must be fully validated in sandbox before any production traffic`
+      ].filter(Boolean),
+      watchOuts:rFactors.slice(0,2),
+      csmBriefing:`${f.sponsor.n?f.sponsor.n+' ('+f.sponsor.e+') is the executive sponsor':'Identify and engage executive sponsor immediately'} — schedule Day 30 business review now. ${f.champ.n||'Champion'} owns technical decisions day-to-day. ${f.regulatoryVertical&&f.regulatoryVertical!=='Standard'?f.regulatoryVertical+' vertical — confirm compliance requirements with Legal before kickoff. ':''}TTV expectation: ${f.ttv||ttvWks+' weeks'}.`
+    },
+    riskLevel,riskFactors:rFactors.slice(0,3),complianceFlags:cFlags,
+    resourceRecommendation:{tier,team,rationale:resRationale},
+    estimatedTimeToValue:ttvWks+' weeks',
+    weeklyMilestones:milestones,activationMilestones:actMilestones,
+    escalationTriggers:escTriggers,earlyWins,priorityActions,
+    kickoffEmail:{subject:emailSubject,body:emailBody},successMetrics
+  };
 }
 
 function renderHeader(){
   const hdr=el('div',{cls:'header'});
-  const lm=el('div',{cls:'logo-mark'});lm.append(el('div',{cls:'logo-bar',css:{background:'#1a1a1a'}}),el('div',{cls:'logo-bar',css:{background:T}}));
-  hdr.appendChild(lm);hdr.appendChild(el('span',{css:{fontWeight:'600',fontSize:'14px'}},'Alternative Payments'));
+  const lm=el('div',{cls:'logo-mark'});lm.append(el('div',{cls:'logo-bar',css:{background:'#0f172a'}}),el('div',{cls:'logo-bar',css:{background:T}}));
+  hdr.appendChild(lm);hdr.appendChild(el('span',{css:{fontWeight:'600',fontSize:'14px',color:'#0f172a'}},'Alternative Payments'));
   hdr.appendChild(el('span',{css:{fontSize:'12px',color:'#94a3b8',marginLeft:'2px'}},'· Handover Intelligence'));
   const statuses={draft:['#f1f5f9','#64748b','Draft'],approved:['#eff6ff',T,'Approved ✓'],completed:['#eff6ff',TD,'Completed ✓']};
   const[bg,c,lb]=statuses[S.status]||statuses.draft;
-  hdr.appendChild(el('span',{cls:'status-pill',css:{background:bg,color:c,marginLeft:'auto'}},'● '+lb));
-  const rs=el('div',{cls:'role-sw'});
-  ['Sales','CSM'].forEach(r=>{const b=el('button',{cls:'role-btn'+(S.role===r?' active':'')},r);b.addEventListener('click',()=>{S.role=r;render();});rs.appendChild(b);});
-  hdr.appendChild(rs);
-  const lo=el('button',{css:{background:'none',border:'none',cursor:'pointer',padding:'4px',marginLeft:'4px',color:'#94a3b8',display:'flex',alignItems:'center'}});lo.appendChild(ic('logout',{fontSize:'16px'}));lo.title='Change API key';lo.addEventListener('click',()=>{apiKey='';sessionStorage.removeItem('ap_key');render();});
-  hdr.appendChild(lo);return hdr;
+  hdr.appendChild(el('span',{cls:'status-pill',css:{background:bg,color:c,marginLeft:'auto'}},lb));
+  const rs=el('div',{cls:'role-sw'});['Sales','CSM'].forEach(r=>{const b=el('button',{cls:'role-btn'+(S.role===r?' active':'')},r);b.addEventListener('click',()=>{S.role=r;render();});rs.appendChild(b);});hdr.appendChild(rs);
+  return hdr;
 }
 
 function progressBar(){
-  const keys=['s1','s2','s3','s4','s5','s6','s7'];
-  const done=keys.filter(k=>compl(k)==='done').length;
-  const w=el('div',{css:{marginBottom:'12px'}});
-  const row=el('div',{css:{display:'flex',gap:'3px',marginBottom:'4px'}});
-  keys.forEach(k=>{const s=compl(k);const d=el('div',{cls:'progress-step'+(s==='done'?' done':s==='partial'?' partial':'')});row.appendChild(d);});
-  w.appendChild(row);
-  w.appendChild(el('p',{css:{fontSize:'11px',color:'#64748b'}},done+' of 7 sections complete'+(done===7?' — ready to preview':'')));
+  const keys=['s1','s2','s3','s4','s5','s6','s7'];const done=keys.filter(k=>compl(k)==='done').length;
+  const w=el('div',{css:{marginBottom:'12px'}});const row=el('div',{css:{display:'flex',gap:'3px',marginBottom:'5px'}});
+  keys.forEach(k=>{const s=compl(k);const d=el('div',{cls:'prog-bar'+(s==='done'?' done':s==='partial'?' partial':'')});row.appendChild(d);});
+  w.appendChild(row);w.appendChild(el('p',{css:{fontSize:'11px',color:'#64748b'}},done+' of 7 sections complete'+(done===7?' · ready to preview & sign off':'')));
   return w;
 }
 
@@ -418,7 +407,7 @@ function renderForm(){
   const w=el('div',{});
   if(S.status==='approved'){const ban=el('div',{css:{background:'#eff6ff',border:'1px solid '+T+'40',borderRadius:'8px',padding:'9px 14px',marginBottom:'12px',display:'flex',alignItems:'center',gap:'8px'}});ban.append(ic('circle-check',{fontSize:'15px',color:T}),el('span',{css:{fontSize:'12px',color:TD,flex:'1'}},'Approved by '+S.signoff?.name+' · '+new Date(S.signoff.time).toLocaleString()));w.appendChild(ban);}
   w.appendChild(progressBar());
-  w.append(section('s1','building-store','Account overview & payment profile',s1),section('s2','users','Stakeholder mapping',s2),section('s3','message-dots','Sales context & AI intelligence',s3),section('s4','shield-check','Compliance & underwriting',s4),section('s5','settings-2','Technical profile & integrations',s5),section('s6','target','Objectives, activation & escalations',s6),section('s7','files','Technical documentation (optional)',s7));
+  w.append(section('s1','building-store','Account overview & payment profile',s1),section('s2','users','Stakeholder mapping',s2),section('s3','message-dots','Sales context & notes',s3),section('s4','shield-check','Compliance & underwriting',s4),section('s5','settings-2','Technical profile & integrations',s5),section('s6','target','Objectives, activation & escalations',s6),section('s7','files','Technical documentation (optional)',s7));
   if(S.err)w.appendChild(el('p',{css:{color:'#991b1b',fontSize:'12px',marginTop:'6px'}},S.err));
   const isValid=S.f.pName&&S.f.industry&&S.f.size;
   const lb=S.status==='approved'?(S.role==='CSM'?'Review & generate plan':'View approved handover'):'Preview & sign off';
@@ -431,70 +420,51 @@ function renderForm(){
 function renderReview(){
   const f=S.f;const w=el('div',{});
   const hd=el('div',{css:{display:'flex',alignItems:'center',justifyContent:'space-between',marginBottom:'1.5rem'}});
-  const hl=el('div',{});hl.append(el('h2',{css:{fontSize:'18px',fontWeight:'600',marginBottom:'3px'}},'Handover review'),el('p',{css:{fontSize:'12px',color:'#64748b'}},'Review all information carefully before signing off'));
+  const hl=el('div',{});hl.append(el('h2',{css:{fontSize:'18px',fontWeight:'600',marginBottom:'3px',color:'#0f172a'}},'Handover review'),el('p',{css:{fontSize:'12px',color:'#64748b'}},'Review all information carefully before signing off — this becomes the official CSM handover record'));
   const bk=el('button',{cls:'btn'});bk.append(ic('arrow-left',{fontSize:'14px'}),'Edit form');bk.addEventListener('click',()=>{S.view='form';render();});hd.append(hl,bk);w.appendChild(hd);
 
-  function rcard(title,rows,accent){
-    const c=el('div',{cls:'rcard',css:accent?{borderColor:accent+'30',borderLeft:'3px solid '+accent}:{}});
+  function rcard(title,rows,accentColor){
+    const c=el('div',{cls:'rcard',css:accentColor?{borderLeft:'3px solid '+accentColor}:{}});
     c.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.6px',margin:'0 0 10px'}},title));
-    rows.forEach(([l,v])=>{if(!v||v==='—')return;const row=el('div',{css:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'4px',gap:'12px'}});row.append(el('span',{css:{fontSize:'11px',color:'#64748b',flexShrink:'0'}},l),el('span',{css:{fontSize:'11px',color:'#1a1a1a',textAlign:'right',maxWidth:'65%'}},v));c.appendChild(row);});return c;
+    rows.forEach(([l,v])=>{if(!v||v==='—')return;const row=el('div',{css:{display:'flex',justifyContent:'space-between',alignItems:'flex-start',marginBottom:'4px',gap:'12px'}});row.append(el('span',{css:{fontSize:'11px',color:'#64748b',flexShrink:'0'}},l),el('span',{css:{fontSize:'11px',color:'#0f172a',textAlign:'right',maxWidth:'65%'}},v));c.appendChild(row);});return c;
   }
 
-  const g2=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px'}});
-  g2.append(
-    rcard('Account',[['Company',f.pName],['Type',f.pType],['Industry',f.industry],['Size',f.size],['Contract',f.cv||'—'],['Start',f.sd||'—']]),
-    rcard('Payment profile',[['Monthly GMV',f.gmv||'—'],['Payment mix',f.paymentMix.join(', ')||'—'],['Volume ramp',f.volumeRamp||'—'],['30d GMV',f.gmv30?'$'+f.gmv30:'—'],['60d GMV',f.gmv60?'$'+f.gmv60:'—'],['90d GMV',f.gmv90?'$'+f.gmv90:'—']]),
-    rcard('Champion',[['Name',f.champ.n||'—'],['Phone',f.champ.p||'—'],['Email',f.champ.e||'—']]),
-    rcard('Sponsor & substitute',[['Sponsor',f.sponsor.n||'—'],['Sponsor email',f.sponsor.e||'—'],['Substitute',f.sub.n||'—'],['Sub email',f.sub.e||'—']])
-  );
-  w.appendChild(g2);
+  const g=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'8px'}});
+  g.append(rcard('Account',[['Company',f.pName],['Type',f.pType],['Industry',f.industry],['Size',f.size],['Contract',f.cv||'—'],['Start',f.sd||'—']]),rcard('Payment profile',[['Monthly GMV',f.gmv||'—'],['Payment mix',f.paymentMix.join(', ')||'—'],['Volume ramp',f.volumeRamp||'—'],['Day 30',f.gmv30?'$'+f.gmv30:'—'],['Day 60',f.gmv60?'$'+f.gmv60:'—'],['Day 90',f.gmv90?'$'+f.gmv90:'—']]),rcard('Champion',[['Name',f.champ.n||'—'],['Phone',f.champ.p||'—'],['Email',f.champ.e||'—']]),rcard('Sponsor & substitute',[['Sponsor',f.sponsor.n||'—'],['Sponsor email',f.sponsor.e||'—'],['Substitute',f.sub.n||'—'],['Sub email',f.sub.e||'—']]));w.appendChild(g);
 
-  const g2b=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginTop:'8px'}});
-  g2b.append(
-    rcard('Compliance',[['KYB status',f.kybStatus||'—'],['Regulatory vertical',f.regulatoryVertical||'—'],['PCI level',f.pciLevel||'—'],['Underwriting',f.underwritingNotes||'None']],T),
-    rcard('Technical',[['Integration type',f.integrationType||'—'],['Complexity',f.intCmplx||'—'],['PSA system',f.psaSystem||'—'],['Accounting',f.accountingSystem||'—'],['Reconciliation',f.reconciliationFormat||'—'],['Webhooks',f.webhookRequired],['Legacy migration',f.legacyMig==='yes'?S.systems.map(s=>s.v).filter(Boolean).join(', ')||'Yes':'No']])
-  );
-  w.appendChild(g2b);
-  w.appendChild(el('div',{css:{marginTop:'8px'}}));
+  const g2=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'8px'}});
+  g2.append(rcard('Compliance',[ ['KYB status',f.kybStatus||'—'],['Regulatory',f.regulatoryVertical||'—'],['PCI level',f.pciLevel||'—'],['Underwriting',f.underwritingNotes||'None']],T),rcard('Technical',[['Integration type',f.integrationType||'—'],['Complexity',f.intCmplx||'—'],['PSA',f.psaSystem||'—'],['Accounting',f.accountingSystem||'—'],['Reconciliation',f.reconciliationFormat||'—'],['Webhooks',f.webhookRequired],['Legacy migration',f.legacyMig==='yes'?S.systems.map(s=>s.v).filter(Boolean).join(', ')||'Yes':'No']]));w.appendChild(g2);
   w.appendChild(rcard('Objectives & activation',[['Objectives',S.objectives.map(o=>o.v).filter(Boolean).join(' · ')||'—'],['TTV',f.ttv||'—'],['Activation criteria',f.activationCriteria.join(', ')||'—'],['Early wins',f.earlyWins||'—']]));
-
-  if(S.ctxSum){const ai=el('div',{css:{background:TL,border:'1px solid '+T+'30',borderLeft:'3px solid '+T,borderRadius:'8px',padding:'12px 14px',marginTop:'8px'}});ai.append(el('p',{css:{fontSize:'10px',fontWeight:'600',color:T,textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 6px'}},'AI account intelligence'),el('p',{css:{fontSize:'12px',color:TD,lineHeight:'1.6',margin:'0',whiteSpace:'pre-wrap'}},S.ctxSum));w.appendChild(ai);}
+  if(f.notes){const nc=el('div',{cls:'rcard',css:{borderLeft:'3px solid '+T}});nc.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.6px',margin:'0 0 8px'}},'Sales context'));nc.appendChild(el('p',{css:{fontSize:'12px',color:'#334155',lineHeight:'1.6',whiteSpace:'pre-wrap'}},f.notes));w.appendChild(nc);}
 
   if(S.status==='approved'){
-    w.appendChild(el('div',{css:{height:'1px',background:'#e2e8f0',margin:'16px 0'}}));
-    if(S.role==='CSM'){
-      const ah=el('div',{css:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}});ah.append(ic('message-circle',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',fontWeight:'500',color:T}},'CSM intake observations'));w.appendChild(ah);
-      w.appendChild(txa(S.csmNotes,'Add your observations, initial concerns, or preparation notes for the kickoff call...',v=>{S.csmNotes=v;},'80px'));
-    }else if(S.csmNotes){const ah=el('div',{css:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}});ah.append(ic('message-circle',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',fontWeight:'500',color:T}},'CSM observations'));w.appendChild(ah);w.appendChild(el('div',{css:{background:TL,borderRadius:'8px',padding:'10px 12px',fontSize:'12px',color:TD,lineHeight:'1.5',whiteSpace:'pre-wrap'}},S.csmNotes));}
+    w.appendChild(dv());
+    if(S.role==='CSM'){const ah=el('div',{css:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}});ah.append(ic('message-circle',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',fontWeight:'500',color:T}},'CSM intake observations'));w.appendChild(ah);w.appendChild(txa(S.csmNotes,'Add your observations, initial concerns, or preparation notes...',v=>{S.csmNotes=v;},'80px'));}
+    else if(S.csmNotes){const ah=el('div',{css:{display:'flex',alignItems:'center',gap:'6px',marginBottom:'6px'}});ah.append(ic('message-circle',{fontSize:'14px',color:T}),el('span',{css:{fontSize:'12px',fontWeight:'500',color:T}},'CSM observations'));w.appendChild(ah);w.appendChild(el('div',{css:{background:TL,borderRadius:'8px',padding:'10px 12px',fontSize:'12px',color:TD,lineHeight:'1.5',whiteSpace:'pre-wrap'}},S.csmNotes));}
   }
 
   if(S.status==='draft'&&S.role==='Sales'){
-    w.appendChild(el('div',{css:{height:'1px',background:'#e2e8f0',margin:'16px 0'}}));
+    w.appendChild(dv());
     const sf=el('div',{css:{background:'#f8fafc',borderRadius:'10px',padding:'16px',border:'1px solid #e2e8f0'}});
-    sf.appendChild(el('p',{css:{fontWeight:'600',fontSize:'14px',marginBottom:'12px'}},'Sales sign-off'));
+    sf.appendChild(el('p',{css:{fontWeight:'600',fontSize:'14px',marginBottom:'12px',color:'#0f172a'}},'Sales sign-off'));
     sf.appendChild(el('label',{css:{fontSize:'11px',fontWeight:'500',color:'#475569',display:'block',marginBottom:'4px'}},'Your full name *'));
     const ni=el('input',{placeholder:'e.g. Santiago Bustos',css:{marginBottom:'10px'}});ni.value=S.signName;
     const ab=el('button',{cls:'btn btn-primary btn-full',css:{opacity:'0.4'}});ab.disabled=true;ab.append(ic('circle-check',{fontSize:'16px',color:'#fff'}),'Approve & send to CSM');
     function upd(){const ok=S.signName.trim()&&S.signConfirm;ab.disabled=!ok;ab.style.opacity=ok?'1':'0.4';}
     ni.addEventListener('input',ev=>{S.signName=ev.target.value;upd();});sf.appendChild(ni);
     const cl=el('div',{css:{display:'flex',alignItems:'flex-start',gap:'8px',marginBottom:'12px'}});
-    const cb=el('input',{type:'checkbox',css:{marginTop:'2px',flexShrink:'0'}});cb.checked=S.signConfirm;cb.addEventListener('change',ev=>{S.signConfirm=ev.target.checked;upd();});
-    cl.append(cb,el('span',{css:{fontSize:'12px',color:'#64748b',lineHeight:'1.5'}},'I confirm that all information above is accurate and complete. This handover is ready to be submitted to the Customer Success team.'));
+    const cb=el('input',{type:'checkbox'});cb.checked=S.signConfirm;cb.addEventListener('change',ev=>{S.signConfirm=ev.target.checked;upd();});
+    cl.append(cb,el('span',{css:{fontSize:'12px',color:'#64748b',lineHeight:'1.5'}},'I confirm all information above is accurate and complete. This handover is ready to be submitted to the Customer Success team.'));
     sf.appendChild(cl);ab.addEventListener('click',()=>{if(!S.signName.trim()||!S.signConfirm)return;S.signoff={name:S.signName.trim(),time:Date.now()};S.status='approved';render();});sf.appendChild(ab);w.appendChild(sf);
   }
 
   if(S.status==='approved'){
     const ban=el('div',{css:{background:'#eff6ff',border:'1px solid '+T+'40',borderRadius:'8px',padding:'11px 14px',marginTop:'12px',display:'flex',alignItems:'center',gap:'10px'}});
     ban.append(ic('circle-check',{fontSize:'16px',color:T}));const bt=el('div',{});bt.append(el('p',{css:{fontWeight:'500',fontSize:'13px',color:TD,margin:'0 0 2px'}},'Approved by '+S.signoff.name),el('p',{css:{fontSize:'11px',color:TM,margin:'0'}},new Date(S.signoff.time).toLocaleString()));ban.appendChild(bt);w.appendChild(ban);
-    const gb=el('button',{cls:'btn btn-primary btn-full',css:{marginTop:'10px'}});gb.append(ic('sparkles',{fontSize:'16px',color:'#fff'}),'Generate Handover Plan');gb.addEventListener('click',generate);w.appendChild(gb);
+    const gb=el('button',{cls:'btn btn-primary btn-full',css:{marginTop:'10px'}});gb.append(ic('file-text',{fontSize:'16px',color:'#fff'}),'Generate Handover Plan');
+    gb.addEventListener('click',()=>{S.result=generatePlan();S.status='completed';S.view='results';S.tab='summary';render();});
+    w.appendChild(gb);
   }
-  return w;
-}
-
-function renderGenerating(){
-  const w=el('div',{css:{padding:'5rem 0',textAlign:'center'}});
-  const sp=el('div',{cls:'spin',css:{width:'48px',height:'48px',border:'3px solid '+TL,borderTopColor:T,borderRadius:'50%',margin:'0 auto 1.5rem'}});
-  w.append(sp,el('p',{css:{fontWeight:'600',fontSize:'15px',marginBottom:'6px',color:'#1a1a1a'}},S.genStep),el('p',{css:{fontSize:'13px',color:'#64748b'}},'Building your complete Sales-to-CSM handover...'));
   return w;
 }
 
@@ -505,19 +475,16 @@ function renderResults(){
   const pb=el('button',{cls:'btn no-print',css:{fontSize:'11px',padding:'4px 10px'}});pb.append(ic('printer',{fontSize:'13px'}),'Print');pb.addEventListener('click',()=>window.print());audit.appendChild(pb);w.appendChild(audit);
 
   const hdr=el('div',{css:{display:'flex',alignItems:'flex-start',justifyContent:'space-between',marginBottom:'1rem',flexWrap:'wrap',gap:'10px'}});
-  const hl=el('div',{});hl.append(el('h2',{css:{fontSize:'20px',fontWeight:'600',marginBottom:'3px'}},f.pName),el('p',{css:{fontSize:'12px',color:'#64748b'}},f.pType+' · '+f.industry+' · '+f.size+(f.gmv?' · '+f.gmv+'/mo GMV':'')));
+  const hl=el('div',{});hl.append(el('h2',{css:{fontSize:'20px',fontWeight:'600',marginBottom:'3px',color:'#0f172a'}},f.pName),el('p',{css:{fontSize:'12px',color:'#64748b'}},f.pType+' · '+f.industry+' · '+f.size+(f.gmv?' · '+f.gmv+'/mo GMV':'')));
   const hr=el('div',{css:{display:'flex',gap:'6px',alignItems:'center',flexWrap:'wrap'}});
-  hr.append(
-    el('span',{css:{background:risk.bg,color:risk.c,border:'1px solid '+risk.b,fontSize:'11px',fontWeight:'500',padding:'4px 10px',borderRadius:'20px'}},r.riskLevel+' risk'),
-    el('span',{css:{background:'#f1f5f9',color:'#64748b',fontSize:'11px',padding:'4px 10px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('clock',{fontSize:'12px'}),r.estimatedTimeToValue)
-  );
-  if(r.resourceRecommendation?.tier){hr.appendChild(el('span',{css:{background:TL,color:TD,fontSize:'11px',fontWeight:'500',padding:'4px 10px',borderRadius:'20px'}},r.resourceRecommendation.tier));}
+  hr.append(el('span',{css:{background:risk.bg,color:risk.c,border:'1px solid '+risk.b,fontSize:'11px',fontWeight:'500',padding:'4px 10px',borderRadius:'20px'}},r.riskLevel+' risk'),el('span',{css:{background:'#f1f5f9',color:'#64748b',fontSize:'11px',padding:'4px 10px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('clock',{fontSize:'12px'}),r.estimatedTimeToValue));
+  if(r.resourceRecommendation?.tier)hr.appendChild(el('span',{css:{background:TL,color:TD,fontSize:'11px',fontWeight:'500',padding:'4px 10px',borderRadius:'20px'}},r.resourceRecommendation.tier+' tier'));
   const bk=el('button',{cls:'btn no-print',css:{fontSize:'11px',padding:'4px 10px'}});bk.append(ic('arrow-left',{fontSize:'13px'}),'Review');bk.addEventListener('click',()=>{S.view='review';render();});hr.appendChild(bk);hdr.append(hl,hr);w.appendChild(hdr);
 
   if(r.riskFactors?.length||r.complianceFlags?.length){
-    const flags=el('div',{css:{display:'flex',gap:'8px',flexWrap:'wrap',marginBottom:'1rem'}});
-    (r.riskFactors||[]).forEach(x=>flags.appendChild(el('span',{css:{background:risk.bg,color:risk.c,border:'1px solid '+risk.b,fontSize:'11px',padding:'3px 9px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('alert-triangle',{fontSize:'12px',color:risk.c}),x)));
-    (r.complianceFlags||[]).forEach(x=>flags.appendChild(el('span',{css:{background:'#fffbeb',color:'#92400e',border:'1px solid #fde68a',fontSize:'11px',padding:'3px 9px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('shield-exclamation',{fontSize:'12px',color:'#d97706'}),x)));
+    const flags=el('div',{css:{display:'flex',gap:'6px',flexWrap:'wrap',marginBottom:'1rem'}});
+    (r.riskFactors||[]).forEach(x=>flags.appendChild(el('span',{css:{background:risk.bg,color:risk.c,border:'1px solid '+risk.b,fontSize:'11px',padding:'3px 9px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('alert-triangle',{fontSize:'11px'}),x)));
+    (r.complianceFlags||[]).forEach(x=>flags.appendChild(el('span',{css:{background:'#fffbeb',color:'#92400e',border:'1px solid #fde68a',fontSize:'11px',padding:'3px 9px',borderRadius:'20px',display:'flex',alignItems:'center',gap:'4px'}},ic('shield-exclamation',{fontSize:'11px',color:'#d97706'}),x)));
     w.appendChild(flags);
   }
 
@@ -530,11 +497,10 @@ function renderResults(){
     const es=r.executiveSummary;
     const g=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'10px'}});
     [[es.accountSnapshot,'Account snapshot','building'],[es.whyTheyBought,'Why they bought','shopping-cart'],[es.revenueOpportunity,'Revenue opportunity','trending-up'],[es.csmBriefing,'CSM briefing','message-2']].forEach(([v,lb,icn],i)=>{
-      if(!v)return;const c=el('div',{cls:'result-card',css:i>1?{gridColumn:'1/-1'}:{}});
+      if(!v)return;const c=el('div',{cls:'result-card',css:i>=2?{gridColumn:'1/-1'}:{}});
       const ch=el('div',{css:{display:'flex',alignItems:'center',gap:'5px',marginBottom:'6px'}});ch.append(ic(icn,{fontSize:'13px',color:T}),el('span',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px'}},lb));
-      c.append(ch,el('p',{css:{fontSize:'13px',lineHeight:'1.6',margin:'0',color:'#1a1a1a'}},v));g.appendChild(c);
+      c.append(ch,el('p',{css:{fontSize:'13px',lineHeight:'1.6',margin:'0',color:'#0f172a'}},v));g.appendChild(c);
     });w.appendChild(g);
-
     if(es.criticalSuccessFactors?.length||es.watchOuts?.length){
       const rw=el('div',{css:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'8px',marginBottom:'10px'}});
       [[es.criticalSuccessFactors,'Critical success factors','check','#f0fdf4','#166534','#bbf7d0'],[es.watchOuts,'Watch outs','alert-triangle','#fffbeb','#92400e','#fde68a']].forEach(([items,lb,icn,bg,c,bc])=>{
@@ -543,24 +509,20 @@ function renderResults(){
         items.forEach(it=>card.appendChild(el('p',{css:{fontSize:'12px',color:c,margin:'0 0 4px'}},'· '+it)));rw.appendChild(card);
       });w.appendChild(rw);
     }
-
     w.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 8px'}},'Key contacts'));
-    const sg=el('div',{cls:'g3'});
+    const sg=el('div',{cls:'g3m'});
     [[S.f.champ,'Champion','star'],[S.f.sub,'Substitute','user-check'],[S.f.sponsor,'Sponsor','briefcase']].forEach(([stk,role,icn])=>{
       if(!stk.n)return;const c=el('div',{css:{background:'#f8fafc',borderRadius:'8px',padding:'10px 12px',border:'1px solid #e2e8f0'}});
-      c.append(el('p',{css:{fontSize:'9px',color:'#94a3b8',margin:'0 0 3px',display:'flex',alignItems:'center',gap:'3px'}},ic(icn,{fontSize:'11px',color:T}),role),el('p',{css:{fontSize:'13px',fontWeight:'500',margin:'0 0 2px',color:'#1a1a1a'}},stk.n));
+      c.append(el('p',{css:{fontSize:'9px',color:'#94a3b8',margin:'0 0 3px',display:'flex',alignItems:'center',gap:'3px'}},ic(icn,{fontSize:'11px',color:T}),role),el('p',{css:{fontSize:'13px',fontWeight:'500',margin:'0 0 2px',color:'#0f172a'}},stk.n));
       if(stk.e)c.appendChild(el('p',{css:{fontSize:'11px',color:'#64748b',margin:'0'}},stk.e));sg.appendChild(c);
     });w.appendChild(sg);
-
     if(r.earlyWins?.length){
       w.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'12px 0 8px'}},'Early wins targets'));
-      const eg=el('div',{cls:'g3'});
-      ['Week 1','Month 1','Month 3'].forEach((p,i)=>{const c=el('div',{css:{background:'#fff',borderRadius:'8px',padding:'10px 12px',border:'1px solid #e2e8f0'}});c.append(el('p',{css:{fontSize:'10px',color:T,fontWeight:'600',margin:'0 0 4px'}},p),el('p',{css:{fontSize:'12px',lineHeight:'1.4',margin:'0',color:'#1a1a1a'}},r.earlyWins[i]||'—'));eg.appendChild(c);});w.appendChild(eg);
+      const eg=el('div',{cls:'g3m'});['Week 1','Month 1','Month 3'].forEach((p,i)=>{const c=el('div',{css:{background:'#fff',borderRadius:'8px',padding:'10px 12px',border:'1px solid #e2e8f0'}});c.append(el('p',{css:{fontSize:'10px',color:T,fontWeight:'600',margin:'0 0 4px'}},p),el('p',{css:{fontSize:'12px',lineHeight:'1.4',margin:'0',color:'#334155'}},r.earlyWins[i]||'—'));eg.appendChild(c);});w.appendChild(eg);
     }
-
     if(r.activationMilestones){
       w.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'12px 0 8px'}},'Activation milestones'));
-      const am=el('div',{cls:'g3'});
+      const am=el('div',{cls:'g3m'});
       [['Week 1',r.activationMilestones.week1],['Month 1',r.activationMilestones.month1],['Month 3',r.activationMilestones.month3]].forEach(([lb,v])=>{
         if(!v)return;const c=el('div',{css:{background:TL,borderRadius:'8px',padding:'10px 12px',border:'1px solid '+T+'30'}});c.append(el('p',{css:{fontSize:'10px',color:T,fontWeight:'600',margin:'0 0 4px'}},lb+' activation'),el('p',{css:{fontSize:'12px',lineHeight:'1.4',margin:'0',color:TD}},v));am.appendChild(c);
       });w.appendChild(am);
@@ -569,38 +531,32 @@ function renderResults(){
 
   if(S.tab==='plan'){
     const col=el('div',{css:{display:'flex',flexDirection:'column',gap:'8px',marginBottom:'1rem'}});
-    (r.weeklyMilestones||[]).forEach((m,i)=>{const row=el('div',{css:{display:'flex',gap:'14px',alignItems:'flex-start'}});const tc=el('div',{css:{display:'flex',flexDirection:'column',alignItems:'center',flexShrink:'0'}});const dot=el('div',{css:{width:'30px',height:'30px',borderRadius:'50%',background:PC[i]||T,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:'12px',fontWeight:'600'}},String(i+1));tc.appendChild(dot);if(i<(r.weeklyMilestones.length-1))tc.appendChild(el('div',{css:{width:'1px',height:'16px',background:'#e2e8f0',margin:'3px auto'}}));const card=el('div',{cls:'result-card',css:{flex:'1',marginBottom:'0'}});const ch=el('div',{css:{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'7px'}});ch.append(el('span',{css:{fontWeight:'600',fontSize:'14px',color:'#1a1a1a'}},m.phase),el('span',{css:{fontSize:'11px',color:'#94a3b8'}},m.week));card.appendChild(ch);const ul=el('ul',{css:{margin:'0',paddingLeft:'16px',display:'flex',flexDirection:'column',gap:'3px'}});(m.tasks||[]).forEach(t=>ul.appendChild(el('li',{css:{fontSize:'12px',color:'#64748b',lineHeight:'1.5'}},t)));card.appendChild(ul);row.append(tc,card);col.appendChild(row);});w.appendChild(col);
-    if(r.successMetrics?.length){const sm=el('div',{css:{background:'#f8fafc',borderRadius:'10px',padding:'12px 14px',border:'1px solid #e2e8f0'}});sm.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 8px'}},'Success metrics'));const pills=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'5px'}});r.successMetrics.forEach(m=>pills.appendChild(el('span',{css:{fontSize:'11px',background:'#fff',border:'1px solid #e2e8f0',borderRadius:'20px',padding:'3px 10px',color:'#64748b'}},m)));sm.appendChild(pills);w.appendChild(sm);}
+    (r.weeklyMilestones||[]).forEach((m,i)=>{const row=el('div',{css:{display:'flex',gap:'14px',alignItems:'flex-start'}});const tc=el('div',{css:{display:'flex',flexDirection:'column',alignItems:'center',flexShrink:'0'}});const dot=el('div',{css:{width:'30px',height:'30px',borderRadius:'50%',background:PC[i]||T,display:'flex',alignItems:'center',justifyContent:'center',color:'#fff',fontSize:'12px',fontWeight:'600'}},String(i+1));tc.appendChild(dot);if(i<(r.weeklyMilestones.length-1))tc.appendChild(el('div',{css:{width:'1px',height:'16px',background:'#e2e8f0',margin:'3px auto'}}));const card=el('div',{cls:'result-card',css:{flex:'1',marginBottom:'0'}});const ch=el('div',{css:{display:'flex',alignItems:'baseline',gap:'10px',marginBottom:'7px'}});ch.append(el('span',{css:{fontWeight:'600',fontSize:'14px',color:'#0f172a'}},m.phase),el('span',{css:{fontSize:'11px',color:'#94a3b8'}},m.week));card.appendChild(ch);const ul=el('ul',{css:{margin:'0',paddingLeft:'16px',display:'flex',flexDirection:'column',gap:'4px'}});(m.tasks||[]).forEach(t=>ul.appendChild(el('li',{css:{fontSize:'12px',color:'#475569',lineHeight:'1.5'}},t)));card.appendChild(ul);row.append(tc,card);col.appendChild(row);});w.appendChild(col);
+    if(r.successMetrics?.length){const sm=el('div',{css:{background:'#f8fafc',borderRadius:'10px',padding:'12px 14px',border:'1px solid #e2e8f0'}});sm.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 8px'}},'Success metrics'));const pills=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'5px'}});r.successMetrics.forEach(m=>pills.appendChild(el('span',{css:{fontSize:'11px',background:'#fff',border:'1px solid #e2e8f0',borderRadius:'20px',padding:'3px 10px',color:'#475569'}},m)));sm.appendChild(pills);w.appendChild(sm);}
   }
 
   if(S.tab==='risk'){
     const g=el('div',{css:{display:'flex',flexDirection:'column',gap:'10px'}});
     if(r.resourceRecommendation){
       const rc=el('div',{css:{background:TL,border:'1px solid '+T+'30',borderLeft:'4px solid '+T,borderRadius:'10px',padding:'14px 16px'}});
-      rc.appendChild(el('p',{css:{fontSize:'11px',fontWeight:'600',color:T,textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 10px',display:'flex',alignItems:'center',gap:'5px'}},ic('users',{fontSize:'14px',color:T}),'Recommended resources — '+r.resourceRecommendation.tier+' tier'));
-      const tr=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'6px',marginBottom:'8px'}});
-      (r.resourceRecommendation.team||[]).forEach(x=>tr.appendChild(el('span',{css:{background:'#fff',border:'1px solid '+T+'40',borderRadius:'20px',padding:'4px 12px',fontSize:'12px',fontWeight:'500',color:TD}},x)));
-      rc.appendChild(tr);rc.appendChild(el('p',{css:{fontSize:'12px',color:TD,lineHeight:'1.5',margin:'0'}},r.resourceRecommendation.rationale));g.appendChild(rc);
+      rc.appendChild(el('p',{css:{fontSize:'11px',fontWeight:'600',color:T,textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 10px',display:'flex',alignItems:'center',gap:'5px'}},ic('users',{fontSize:'14px',color:T}),'Recommended team — '+r.resourceRecommendation.tier+' tier'));
+      const tr=el('div',{css:{display:'flex',flexWrap:'wrap',gap:'6px',marginBottom:'8px'}});(r.resourceRecommendation.team||[]).forEach(x=>tr.appendChild(el('span',{css:{background:'#fff',border:'1px solid '+T+'40',borderRadius:'20px',padding:'4px 12px',fontSize:'12px',fontWeight:'500',color:TD}},x)));rc.appendChild(tr);
+      rc.appendChild(el('p',{css:{fontSize:'12px',color:TD,lineHeight:'1.5',margin:'0'}},r.resourceRecommendation.rationale));g.appendChild(rc);
     }
     if(r.escalationTriggers?.length){
       const ec=el('div',{css:{background:'#fffbeb',border:'1px solid #fde68a',borderLeft:'4px solid #f59e0b',borderRadius:'10px',padding:'14px 16px'}});
       ec.appendChild(el('p',{css:{fontSize:'11px',fontWeight:'600',color:'#92400e',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 10px',display:'flex',alignItems:'center',gap:'5px'}},ic('alert-triangle',{fontSize:'14px',color:'#d97706'}),'Escalation triggers'));
-      r.escalationTriggers.forEach((t,i)=>{const row=el('div',{css:{display:'flex',alignItems:'flex-start',gap:'8px',marginBottom:'6px'}});row.append(el('span',{css:{fontSize:'11px',fontWeight:'600',color:'#d97706',background:'#fff',border:'1px solid #fde68a',borderRadius:'50%',width:'20px',height:'20px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:'0'}},String(i+1)),el('span',{css:{fontSize:'12px',color:'#92400e',lineHeight:'1.5'}},t));ec.appendChild(row);});
-      g.appendChild(ec);
+      r.escalationTriggers.forEach((t,i)=>{const row=el('div',{css:{display:'flex',alignItems:'flex-start',gap:'8px',marginBottom:'6px'}});row.append(el('span',{css:{fontSize:'11px',fontWeight:'600',color:'#d97706',background:'#fff',border:'1px solid #fde68a',borderRadius:'50%',width:'20px',height:'20px',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:'0'}},String(i+1)),el('span',{css:{fontSize:'12px',color:'#92400e',lineHeight:'1.5'}},t));ec.appendChild(row);});g.appendChild(ec);
     }
-    if(r.complianceFlags?.length){
-      const cc=el('div',{cls:'result-card',css:{borderLeft:'4px solid #f59e0b'}});
-      cc.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 8px',display:'flex',alignItems:'center',gap:'4px'}},ic('shield-exclamation',{fontSize:'13px'}),'Compliance flags'));
-      r.complianceFlags.forEach(f=>cc.appendChild(el('p',{css:{fontSize:'12px',color:'#92400e',margin:'0 0 4px',display:'flex',alignItems:'center',gap:'5px'}},ic('dot',{fontSize:'10px',color:'#d97706'}),f)));g.appendChild(cc);
-    }
+    if(r.complianceFlags?.length){const cc=el('div',{cls:'result-card',css:{borderLeft:'4px solid #f59e0b'}});cc.appendChild(el('p',{css:{fontSize:'10px',fontWeight:'600',color:'#94a3b8',textTransform:'uppercase',letterSpacing:'.5px',margin:'0 0 8px',display:'flex',alignItems:'center',gap:'4px'}},ic('shield-exclamation',{fontSize:'13px'}),'Compliance flags'));r.complianceFlags.forEach(f=>cc.appendChild(el('p',{css:{fontSize:'12px',color:'#92400e',margin:'0 0 4px'}},'⚠ '+f)));g.appendChild(cc);}
     w.appendChild(g);
   }
 
-  if(S.tab==='actions'){const col=el('div',{css:{display:'flex',flexDirection:'column',gap:'10px'}});(r.priorityActions||[]).forEach((a,i)=>{const ac=AC[i]||AC[2];const card=el('div',{cls:'result-card',css:{display:'flex',gap:'14px',alignItems:'flex-start',marginBottom:'0'}});const badge=el('div',{css:{width:'28px',height:'28px',borderRadius:'50%',background:ac.bg,border:'1px solid '+risk.b,display:'flex',alignItems:'center',justifyContent:'center',flexShrink:'0'}});badge.appendChild(el('span',{css:{fontSize:'12px',fontWeight:'600',color:ac.c}},String(a.priority)));const txt=el('div',{css:{flex:'1'}});const th=el('div',{css:{display:'flex',alignItems:'center',gap:'8px',marginBottom:'4px',justifyContent:'space-between'}});th.append(el('span',{css:{fontWeight:'500',fontSize:'14px',color:'#1a1a1a'}},a.action));if(a.owner)th.appendChild(el('span',{css:{fontSize:'10px',fontWeight:'600',padding:'2px 8px',borderRadius:'20px',background:'#f1f5f9',color:'#64748b'}},a.owner));txt.appendChild(th);txt.appendChild(el('p',{css:{fontSize:'12px',color:'#64748b',margin:'0',lineHeight:'1.5'}},a.rationale));card.append(badge,txt);col.appendChild(card);});w.appendChild(col);}
+  if(S.tab==='actions'){const col=el('div',{css:{display:'flex',flexDirection:'column',gap:'10px'}});(r.priorityActions||[]).forEach((a,i)=>{const ac=AC[i]||AC[2];const card=el('div',{cls:'result-card',css:{display:'flex',gap:'14px',alignItems:'flex-start',marginBottom:'0'}});const badge=el('div',{css:{width:'28px',height:'28px',borderRadius:'50%',background:ac.bg,border:'1px solid',borderColor:i===0?'#fecaca':i===1?'#fde68a':'#bbf7d0',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:'0'}});badge.appendChild(el('span',{css:{fontSize:'12px',fontWeight:'600',color:ac.c}},String(a.priority)));const txt=el('div',{css:{flex:'1'}});const th=el('div',{css:{display:'flex',alignItems:'center',gap:'8px',marginBottom:'4px',justifyContent:'space-between'}});th.append(el('span',{css:{fontWeight:'500',fontSize:'14px',color:'#0f172a'}},a.action));if(a.owner)th.appendChild(el('span',{css:{fontSize:'10px',fontWeight:'600',padding:'2px 8px',borderRadius:'20px',background:'#f1f5f9',color:'#475569'}},a.owner));txt.appendChild(th);txt.appendChild(el('p',{css:{fontSize:'12px',color:'#64748b',margin:'0',lineHeight:'1.5'}},a.rationale));card.append(badge,txt);col.appendChild(card);});w.appendChild(col);}
 
   if(S.tab==='email'&&r.kickoffEmail){
-    const sj=el('div',{css:{background:'#f8fafc',borderRadius:'8px',padding:'10px 14px',marginBottom:'10px',display:'flex',gap:'7px',alignItems:'baseline',border:'1px solid #e2e8f0'}});sj.append(el('span',{css:{fontSize:'11px',color:'#64748b',flexShrink:'0'}},'Subject:'),el('span',{css:{fontSize:'14px',fontWeight:'500',color:'#1a1a1a'}},r.kickoffEmail.subject));
-    const body=el('div',{css:{background:'#fff',border:'1px solid #e2e8f0',borderRadius:'10px',padding:'18px',marginBottom:'10px'}});body.appendChild(el('p',{css:{fontSize:'14px',color:'#1a1a1a',lineHeight:'1.75',margin:'0',whiteSpace:'pre-wrap'}},r.kickoffEmail.body));
+    const sj=el('div',{css:{background:'#f8fafc',borderRadius:'8px',padding:'10px 14px',marginBottom:'10px',display:'flex',gap:'8px',alignItems:'baseline',border:'1px solid #e2e8f0'}});sj.append(el('span',{css:{fontSize:'11px',color:'#64748b',flexShrink:'0',fontWeight:'500'}},'Subject:'),el('span',{css:{fontSize:'14px',fontWeight:'500',color:'#0f172a'}},r.kickoffEmail.subject));
+    const body=el('div',{css:{background:'#fff',border:'1px solid #e2e8f0',borderRadius:'10px',padding:'20px',marginBottom:'10px'}});body.appendChild(el('p',{css:{fontSize:'14px',color:'#334155',lineHeight:'1.75',margin:'0',whiteSpace:'pre-wrap'}},r.kickoffEmail.body));
     const cb=el('button',{cls:'btn no-print'});const ci=ic('copy',{fontSize:'14px'});const ct=document.createTextNode('Copy to clipboard');cb.append(ci,ct);cb.addEventListener('click',()=>{navigator.clipboard.writeText('Subject: '+r.kickoffEmail.subject+'\n\n'+r.kickoffEmail.body).then(()=>{ci.className='ti ti-check';ct.textContent='Copied!';setTimeout(()=>{ci.className='ti ti-copy';ct.textContent='Copy to clipboard';},2000);});});w.append(sj,body,cb);
   }
   return w;
@@ -608,12 +564,10 @@ function renderResults(){
 
 function render(){
   const root=document.getElementById('root');root.innerHTML='';
-  if(!apiKey){root.appendChild(renderGate());return;}
   root.appendChild(renderHeader());
   const main=el('div',{cls:'container'});
   if(S.view==='form')main.appendChild(renderForm());
   else if(S.view==='review')main.appendChild(renderReview());
-  else if(S.view==='generating')main.appendChild(renderGenerating());
   else main.appendChild(renderResults());
   root.appendChild(main);
 }
